@@ -258,6 +258,8 @@ footer .wrap{padding-block:0 32px;display:flex;flex-wrap:wrap;gap:12px 20px;just
 .li .body{padding:6px 18px 18px 18px;display:grid;gap:10px;border-top:1px solid var(--line)}
 .kfl{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px}.kfl b{color:var(--accent);font-size:14px}.kfl i{font-style:normal;color:var(--line)}
 @media(max-width:760px){.li>details>summary{grid-template-columns:1fr auto}.li .r{grid-column:1/-1;grid-row:2}.li .n{display:none}}
+.simtag{display:inline-block;margin-left:8px;font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--surface);vertical-align:1px;white-space:nowrap}
+
 </style>
 <style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>
 </head>
@@ -528,12 +530,13 @@ footer .wrap{padding-block:0 32px;display:flex;flex-wrap:wrap;gap:12px 20px;just
     if(p.steps)h+='<div class="steps">'+p.steps.map(function(s,i){return '<span>'+esc(s)+'</span>'+(i<p.steps.length-1?'<i>→</i>':'')}).join("")+'</div>';
     if(p.ratio){h+='<div class="ratio"><div class="label">실행비율 부서안 → 승인 (회색: 부서안, 갈색: 승인)</div>';
       p.ratio.forEach(function(r){var d=r[2]-r[1];h+='<div class="row"><span>'+esc(r[0])+'</span><div class="bar"><span class="a" style="width:'+r[1]+'%"></span><span class="b" style="width:'+r[2]+'%"></span></div><span class="chg'+(d<0?" dn":"")+'">'+r[1]+'→'+r[2]+'% '+(d<0?"▼"+(-d):"–")+'</span></div>'});h+='</div>';}
+    if(p.sim)h+='<div class="simbox">'+simHTML()+'</div>';
     h+='<details class="more"><summary>상황·행동 원문</summary><dl><dt>상황</dt><dd>'+esc(p.s)+'</dd><dt>행동</dt><dd>'+esc(p.a)+'</dd></dl></details>';
-    if(p.sim)h+='<details class="more simbox"><summary>손익분기 시뮬레이터</summary>'+simHTML()+'</details>';
+
     return h;}
     function inl(p){return p.facts.map(function(f){return '<span><b>'+esc(f[0])+'</b> '+esc(f[1])+'</span>'}).join('<i>·</i>')}
   function card(p,ix){
-    return '<article class="li" id="c-'+p.id+'"><details><summary><span class="t"><b>'+esc(p.title)+'</b><small>'+esc(p.org)+' · '+esc(p.when)+'</small></span><span class="r">'+esc(p.r)+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status.indexOf("미시행")>=0?" gray":"")+'">'+esc(p.status)+'</span></summary><div class="body"><p class="kfl">'+inl(p)+'</p>'+extras(p)+'</div></details></article>';
+    return '<article class="li" id="c-'+p.id+'"><details><summary><span class="t"><b>'+esc(p.title)+'</b><small>'+esc(p.org)+' · '+esc(p.when)+'</small></span><span class="r">'+esc(p.r)+(p.sim?'<em class="simtag">손익분기 시뮬레이터</em>':'')+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status.indexOf("미시행")>=0?" gray":"")+'">'+esc(p.status)+'</span></summary><div class="body"><p class="kfl">'+inl(p)+'</p>'+extras(p)+'</div></details></article>';
   }
   function renderChips(){document.getElementById("chips").innerHTML=CATS.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
   function renderCards(){
