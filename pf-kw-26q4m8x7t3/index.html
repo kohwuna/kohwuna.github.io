@@ -384,6 +384,16 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
   .kc{transition:transform .2s,box-shadow .2s,border-color .2s}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.kc:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(60,45,25,.12);border-color:var(--accent)}}
+
+/* 적용 결과: 항목 수별 균등 분할·가운데 정렬 */
+.res{display:flex;flex-direction:column}
+.res .rf{display:grid!important;flex:1;align-content:center;gap:14px 8px;text-align:center}
+.res .rf.n1{grid-template-columns:1fr}
+.res .rf.n2,.res .rf.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.res .rf.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.res .rf>div{justify-items:center;align-content:start}
+.res .rf.n3 b{font-size:19px}
+.res .rf>div>span{text-wrap:balance}
 /* ===== 대표 사례 ===== */
 .feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--surface)}
 @media (max-width:700px){.feat{grid-template-columns:1fr}}
@@ -755,7 +765,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     function extras(p){
     var sit=p.d[0].indexOf('상황: ')===0?p.d[0].slice(4):p.ps, acts=p.d.filter(function(x){return x.indexOf('상황: ')!==0});
     var h='<div class="cb"><div class="prob rv"><h5>당시 문제</h5><p>'+esc(sit)+'</p></div><div class="acts rv"><h5>수행업무</h5><ol>'+acts.map(function(x,i){return '<li class="rv"><span class="no">'+(i<9?'0':'')+(i+1)+'</span><span>'+esc(x)+'</span></li>'}).join('')+'</ol></div>';
-    h+='<div class="res rv"><h5>적용 결과 · '+esc(p.status)+'</h5><div class="rf">'+p.facts.map(function(f){return '<div><b>'+esc(f[0]).replace(/^(약 |월 )?([0-9][0-9.,]*)/,function(m,a,n){return (a||'')+'<span data-count>'+n+'</span>'})+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div></div></div>'+vizHTML(p);
+    h+='<div class="res rv"><h5>적용 결과 · '+esc(p.status)+'</h5><div class="rf n'+Math.min(4,p.facts.length)+'">'+p.facts.map(function(f){return '<div><b>'+esc(f[0]).replace(/^(약 |월 )?([0-9][0-9.,]*)/,function(m,a,n){return (a||'')+'<span data-count>'+n+'</span>'})+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div></div></div>'+vizHTML(p);
     if(p.steps)h+='<div class="rv"><div class="flowlab">관리 절차</div><div class="steps">'+p.steps.map(function(s,i){return '<span>'+esc(s)+'</span>'+(i<p.steps.length-1?'<i>→</i>':'')}).join("")+'</div></div>';
     if(p.ratio){h+='<div class="ratio rv"><div class="label">실행비율 부서안 → 승인 (회색: 부서안, 갈색: 승인)</div>';
       p.ratio.forEach(function(r){var d=r[2]-r[1];h+='<div class="row"><span>'+esc(r[0])+'</span><div class="bar"><span class="a" style="width:'+r[1]+'%"></span><span class="b" style="width:'+r[2]+'%"></span></div><span class="chg'+(d<0?" dn":"")+'">'+r[1]+'→'+r[2]+'% '+(d<0?"▼"+(-d):"–")+'</span></div>'});h+='</div>';}
