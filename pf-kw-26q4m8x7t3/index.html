@@ -253,7 +253,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 .li summary::-webkit-details-marker{display:none}
 .li summary:hover{background:var(--band)}
 .li .t b{display:block;font-size:15px}.li .t small{display:block;font-size:12px;color:var(--muted);line-height:1.5}.li .t small.wh{font-family:var(--mono);font-size:11.5px}
-.li .r small.og{display:block;font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:2px}.li .r{font-size:14px;color:var(--ink);text-wrap:balance;line-height:1.5}.li{scroll-margin-top:16px}.li .t b{line-height:1.4}
+.li .r small.og{display:block;font-size:11.5px;color:var(--accent);font-weight:600;margin-bottom:2px}.li .r{font-size:14px;color:var(--ink);text-wrap:balance;line-height:1.5}.li{scroll-margin-top:64px}.li .t b{line-height:1.4}
 .li .n{font-size:18px;font-weight:700;color:var(--accent);text-align:center;white-space:nowrap;line-height:1.2}.li .n small{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:normal}
 .li dl{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;font-size:13.5px;margin:0}.li dt{font-weight:700;color:var(--muted);font-size:12px;padding-top:2px}.li dd{margin:0}
 .li .more summary{display:block;padding:0;background:none!important}.li .more dl{color:var(--muted)}
@@ -349,6 +349,41 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
   .res .rf div:hover{transform:translateY(-2px)}
   .stats div:hover{transform:translateY(-2px);background:var(--surface)}
 }
+
+/* ===== 첫 화면 핵심 숫자 ===== */
+.heroC{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;column-gap:32px}
+.heroC .ht{display:grid;gap:16px}
+@media (max-width:860px){.heroC{grid-template-columns:1fr}}
+.hk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kc{display:grid;gap:2px;align-content:start;text-decoration:none;color:var(--ink);background:var(--band);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kc .kl{font-size:12px;color:var(--accent);font-weight:700}
+.kc b{font-size:24px;line-height:1.2;letter-spacing:-.02em}.kc b em{font-style:normal;font-size:14px;color:var(--muted);margin-left:2px;font-weight:500}
+.kc .kd{font-size:12px;color:var(--muted)}
+.kc.big{grid-column:1/-1;background:var(--accent-soft);grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:center}
+.kc.big b{font-size:40px;line-height:1.05}
+.kc.big .bl{display:grid;gap:2px}
+.kc.big .bars{display:grid;gap:8px}
+.hbar{display:grid;grid-template-columns:64px 1fr 42px;gap:8px;align-items:center;font-size:11.5px;color:var(--muted)}
+.hbar i{display:block;height:12px;border-radius:3px;background:#b9aa94;transform-origin:left}.hbar i.hi{background:var(--accent)}
+.hbar em{font-style:normal;font-family:var(--mono);color:var(--ink);text-align:right}
+@media (max-width:420px){.kc.big{grid-template-columns:1fr;row-gap:10px}.kc.big b{font-size:34px}}
+/* ===== 스크롤 상단 바 ===== */
+.sb{position:fixed;left:0;right:0;top:0;z-index:30;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .3s ease;box-shadow:0 4px 14px rgba(60,45,25,.08)}
+.sb.show{transform:none}
+.sb .wrap{display:flex;align-items:center;gap:18px;height:52px}
+.sb .nm{font-size:15px;font-weight:700;white-space:nowrap;color:var(--ink);text-decoration:none}.sb .nm span{font-weight:400;color:var(--muted);font-size:13px}
+.sl{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}.sl::-webkit-scrollbar{display:none}
+.sbl{flex:none;padding:7px 12px;border-radius:8px;font-size:13.5px;color:var(--muted);text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.sbl:hover{color:var(--ink);background:var(--band)}.sbl.on{background:var(--accent-soft);color:var(--accent)}
+@media (max-width:620px){.sb .nm span{display:none}.sb .wrap{gap:8px}.sbl{padding:6px 7px;font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.sb{transition:none}}
+@media (prefers-reduced-motion:no-preference){
+  .mo .hero .hbar i{transform:scaleX(0)}
+  .mo .hero.in .hbar i{transform:scaleX(1);transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s}
+  .mo .hero.in .hbar i.hi{transition-delay:.8s}
+  .kc{transition:transform .2s,box-shadow .2s,border-color .2s}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.kc:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(60,45,25,.12);border-color:var(--accent)}}
 /* ===== 대표 사례 ===== */
 .feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--surface)}
 @media (max-width:700px){.feat{grid-template-columns:1fr}}
@@ -417,14 +452,22 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     </div>
   </div>
 </header>
+<nav class="sb" aria-label="페이지 이동"><div class="wrap"><a class="nm" href="#home">고운 <span>· 기획 포트폴리오</span></a><div class="sl"><a class="sbl" href="#home" data-t="home">처음</a><a class="sbl" href="#career" data-t="career">경력</a><a class="sbl" href="#projects" data-t="projects">성과 사례</a><a class="sbl" href="#ai" data-t="ai">AI 활용</a><a class="sbl" href="#education" data-t="education">학력·자격</a></div></div></nav>
 
 <main><div class="wrap">
 
 <section class="page" id="p-home">
-  <div class="hero">
+  <div class="hero heroC"><div class="ht">
     <span class="label">실적관리 · 사업계획 · 실행예산</span>
     <h2>기준을 먼저 세우고,<br><em>숫자로 확인하는</em> 기획자입니다.</h2>
     <p>부서마다 다르던 수주·매출·수금 기준을 하나로 정하고 계약서와 전수 대조해 실제 수주잔액이 기존 추정치의 <mark>약 30%</mark>라는 것을 확인했습니다. 이후 15개 부서의 실적을 같은 기준으로 보고하는 주간·월간·연간 경영진 보고 체계를 만들었습니다. 같은 방식으로 용역별 실행예산과 신규 위탁사업의 손익 기준도 세웠습니다.</p>
+  </div>
+    <div class="hk">
+      <a class="kc big" href="#c-perf"><div class="bl"><span class="kl">실제 수주잔액</span><b>약 <span data-count>30</span><em>%</em></b><span class="kd">기존 추정치 대비 · 계약서 전수 대조</span></div>
+        <div class="bars"><div class="hbar"><span>기존 추정치</span><i style="width:100%"></i><em>100</em></div><div class="hbar"><span>실제 잔액</span><i class="hi" style="width:30%"></i><em>약 30</em></div></div></a>
+      <a class="kc" href="#c-budget"><span class="kl">실행예산 시범 적용</span><b><span data-count>19.6</span><em>억 원</em></b><span class="kd">4건 중 3건 실행비율 2~6%p 하향</span></a>
+      <a class="kc" href="#c-pay"><span class="kl">수당체계 개편안</span><b>채택</b><span class="kd">수행건수 연동 · 2026년 시행</span></a>
+    </div>
   </div>
   <div class="tiles">
     <a class="tile" href="#career"><h3>경력</h3><p>3개 회사, 7년 6개월 · 부서별 담당 업무</p><span class="go" aria-hidden="true">→</span></a>
@@ -638,7 +681,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     if(h.indexOf("c-")===0){jump=h;h="projects"}
     if(PAGES.indexOf(h)<0)h="home";
     PAGES.forEach(function(t){document.getElementById("p-"+t).hidden=(t!==h)});arm(document.getElementById("p-"+h));
-    if(jump){var el=document.getElementById(jump);if(el){var dt=el.querySelector("details");if(dt&&!dt.open){dt.open=true;openAnim(dt)}el.scrollIntoView({block:"start"})}}else window.scrollTo(0,0);
+    if(jump){var el=document.getElementById(jump);if(el){var dt=el.querySelector("details");if(dt&&!dt.open){dt.open=true;openAnim(dt)}el.scrollIntoView({block:"start"});setTimeout(function(){el.scrollIntoView({block:"start",behavior:"smooth"})},700)}}else window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show);
 
@@ -767,6 +810,11 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     draw();
   }
   renderChips();renderCards();show();
+  (function(){var b=document.querySelector(".sb"),t=document.querySelector(".top");
+    function f(){b.classList.toggle("show",window.scrollY>t.offsetHeight-10)}
+    function a(){var h=(location.hash||"#home").slice(1);if(h.indexOf("c-")===0)h="projects";if(PAGES.indexOf(h)<0)h="home";b.querySelectorAll("[data-t]").forEach(function(e){e.classList.toggle("on",e.dataset.t===h);if(e.dataset.t===h)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current")})}
+    window.addEventListener("scroll",f,{passive:true});window.addEventListener("hashchange",function(){a();setTimeout(f,50)});a();f();})();
+
 })();
 </script>
 
