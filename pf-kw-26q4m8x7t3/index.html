@@ -249,12 +249,12 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 .golink:hover{border-color:var(--accent);color:var(--accent)}
 .cards{grid-template-columns:1fr!important;gap:0!important;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .li{border-bottom:1px solid var(--line);background:var(--surface)}.li:last-child{border-bottom:0}
-.li>details>summary{display:grid;grid-template-columns:230px 1fr 130px 84px;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
+.li>details>summary{display:grid;grid-template-columns:250px 1fr 130px 60px;gap:14px 22px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
 .li summary::-webkit-details-marker{display:none}
 .li summary:hover{background:var(--band)}
-.li .t b{display:block;font-size:15px}.li .t small{font-size:12px;color:var(--muted)}
+.li .t b{display:block;font-size:15px}.li .t small{display:block;font-size:12px;color:var(--muted);line-height:1.5}.li .t small.wh{font-family:var(--mono);font-size:11.5px}
 .li .r{font-size:13.5px;color:var(--ink);text-wrap:balance;line-height:1.5}.li{scroll-margin-top:16px}.li .t b{line-height:1.4}
-.li .n{font-size:18px;font-weight:700;color:var(--accent);text-align:right;white-space:nowrap;line-height:1.2}.li .n small{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:normal}
+.li .n{font-size:18px;font-weight:700;color:var(--accent);text-align:center;white-space:nowrap;line-height:1.2}.li .n small{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:normal}
 .li dl{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;font-size:13.5px;margin:0}.li dt{font-weight:700;color:var(--muted);font-size:12px;padding-top:2px}.li dd{margin:0}
 .li .more summary{display:block;padding:0;background:none!important}.li .more dl{color:var(--muted)}
 .li .pill{justify-self:end}
@@ -592,7 +592,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
      d:["상황: 사업계획 보고서·발표자료 양식 없음, 신용등급 상승 위한 회계감사 대비 자료 필요", "보고서·발표자료 양식 새로 설계", "4개 본부별 수주·매출·수금·인원·생산성 목표, 원가 절감 계획 수립", "2024년 공공입찰 결과 집계, 신용등급 하락(BB-→B-) 시 입찰 점수 영향 제시"],
      r:"본부별 목표와 입찰 리스크를 한 문서로 정리",
      facts:[["116건","수주 / 입찰 924건"],["12.6%","수주율"],["4개","본부 목표"]]},
-    {id:"eval",ps:"부서장·임원을 정기적으로 평가할 기준이 없음",pa:"정량·정성 배점, 연 4회 제출 일정, 양식 3종 설계",cat:"경영기획",title:"부서장·임원 성과평가 실시계획",org:"전략기획부",when:"2024.11",status:"기안(미시행)",
+    {id:"eval",ps:"부서장·임원을 정기적으로 평가할 기준이 없음",pa:"정량·정성 배점, 연 4회 제출 일정, 양식 3종 설계",cat:"경영기획",title:"부서장·임원 성과평가 실시계획",org:"전략기획부",when:"2024.11",status:"기안",
      d:["상황: 부서장·임원 정기 평가 기준 없음", "정량·정성 지표와 배점 설계", "S~D 등급을 100점으로 환산", "분기별 연 4회 제출, 연 1회 최종평가 일정 수립", "평가 양식 3종 작성"],
      r:"부서장 정량 80·정성 20, 임원 정량 70·정성 30",
      facts:[["연 4회","분기별 제출"],["3종","평가 양식"]]},
@@ -721,7 +721,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     return h;}
     function inl(p){return p.facts.map(function(f){return '<span><b>'+esc(f[0])+'</b> '+esc(f[1])+'</span>'}).join('<i>·</i>')}
   function card(p,ix){
-    return '<article class="li rv" id="c-'+p.id+'"><details><summary><span class="t"><b>'+esc(p.title)+'</b><small>'+esc(p.org)+' · '+esc(p.when)+'</small></span><span class="r">'+esc(p.r)+(p.sim?'<em class="simtag">손익분기 시뮬레이터</em>':'')+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status.indexOf("미시행")>=0?" gray":"")+'">'+esc(p.status)+'</span></summary><div class="body">'+extras(p)+'</div></details></article>';
+    return '<article class="li rv" id="c-'+p.id+'"><details><summary><span class="t"><b>'+esc(p.title)+'</b><small>'+esc(p.org)+'</small><small class="wh">'+esc(p.when)+'</small></span><span class="r">'+esc(p.r)+(p.sim?'<em class="simtag">손익분기 시뮬레이터</em>':'')+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status==="기안"?" gray":"")+'">'+esc(p.status)+'</span></summary><div class="body">'+extras(p)+'</div></details></article>';
   }
   function renderChips(){document.getElementById("chips").innerHTML=CATS.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
   function renderCards(){
