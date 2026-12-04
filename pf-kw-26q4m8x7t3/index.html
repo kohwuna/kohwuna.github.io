@@ -243,6 +243,21 @@ footer .wrap{padding-block:0 32px;display:flex;flex-wrap:wrap;gap:12px 20px;just
 .golink{display:inline-flex;gap:4px;align-items:center;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none}
 .golink span{color:var(--accent);font-size:11px}
 .golink:hover{border-color:var(--accent);color:var(--accent)}
+.cards{grid-template-columns:1fr!important;gap:0!important;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.li{border-bottom:1px solid var(--line);background:var(--surface)}.li:last-child{border-bottom:0}
+.li>details>summary{display:grid;grid-template-columns:230px 1fr 130px 84px;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
+.li summary::-webkit-details-marker{display:none}
+.li summary:hover{background:var(--band)}
+.li .t b{display:block;font-size:15px}.li .t small{font-size:12px;color:var(--muted)}
+.li .r{font-size:13.5px;color:var(--ink)}
+.li .n{font-size:18px;font-weight:700;color:var(--accent);text-align:right;white-space:nowrap;line-height:1.2}.li .n small{display:block;font-size:11px;font-weight:400;color:var(--muted);white-space:normal}
+.li dl{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;font-size:13.5px;margin:0}.li dt{font-weight:700;color:var(--muted);font-size:12px;padding-top:2px}.li dd{margin:0}
+.li .more summary{display:block;padding:0;background:none!important}.li .more dl{color:var(--muted)}
+.li .pill{justify-self:end}
+.li details[open]>summary{background:var(--accent-soft)}
+.li .body{padding:6px 18px 18px 18px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.kfl{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px}.kfl b{color:var(--accent);font-size:14px}.kfl i{font-style:normal;color:var(--line)}
+@media(max-width:760px){.li>details>summary{grid-template-columns:1fr auto}.li .r{grid-column:1/-1;grid-row:2}.li .n{display:none}}
 </style>
 <style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>
 </head>
@@ -343,7 +358,7 @@ footer .wrap{padding-block:0 32px;display:flex;flex-wrap:wrap;gap:12px 20px;just
     </div>
   </div>
   <div class="card-sec">
-    <div class="sec-h"><h3>사례 10건</h3><p>결과와 숫자를 먼저, 자세한 경위는 ‘자세히 보기’에</p></div>
+    <div class="sec-h"><h3>사례 10건</h3><p>한 줄씩 훑어보고, 누르면 자세한 내용이 펼쳐집니다.</p></div>
     <div class="chips" id="chips"></div>
     <div class="cards" id="cards"></div>
   </div>
@@ -494,7 +509,7 @@ footer .wrap{padding-block:0 32px;display:flex;flex-wrap:wrap;gap:12px 20px;just
     if(h.indexOf("c-")===0){jump=h;h="projects"}
     if(PAGES.indexOf(h)<0)h="home";
     PAGES.forEach(function(t){document.getElementById("p-"+t).hidden=(t!==h)});
-    if(jump){var el=document.getElementById(jump);if(el)el.scrollIntoView({block:"start"})}else window.scrollTo(0,0);
+    if(jump){var el=document.getElementById(jump);if(el){var dt=el.querySelector("details");if(dt)dt.open=true;el.scrollIntoView({block:"start"})}}else window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show);
 
@@ -508,26 +523,22 @@ footer .wrap{padding-block:0 32px;display:flex;flex-wrap:wrap;gap:12px 20px;just
   })();
 
   var cur="전체";
-  function card(p){
-    var h='<article class="card'+(p.wide?" wide":"")+'" id="c-'+p.id+'"><div class="hd"><h3>'+esc(p.title)+'</h3><span class="pill'+(p.status.indexOf("미시행")>=0?" gray":"")+'">'+esc(p.status)+'</span></div>';
-    h+='<div class="meta">'+esc(p.org)+' · <span class="num">'+esc(p.when)+'</span></div>';
-    h+='<p class="res">'+esc(p.r)+'</p>';
-    if(p.facts)h+='<div class="kf">'+p.facts.map(function(f){return '<div><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join("")+'</div>';
-    h+='<dl class="sa"><dt>문제</dt><dd>'+esc(p.ps)+'</dd><dt>한 일</dt><dd>'+esc(p.pa)+'</dd></dl>';
+
+    function extras(p){var h='<dl class="sa"><dt>문제</dt><dd>'+esc(p.ps)+'</dd><dt>한 일</dt><dd>'+esc(p.pa)+'</dd></dl>';
     if(p.steps)h+='<div class="steps">'+p.steps.map(function(s,i){return '<span>'+esc(s)+'</span>'+(i<p.steps.length-1?'<i>→</i>':'')}).join("")+'</div>';
-    if(p.ratio){
-      h+='<div class="ratio"><div class="label">실행비율 부서안 → 승인 (회색: 부서안, 갈색: 승인)</div>';
-      p.ratio.forEach(function(r){var d=r[2]-r[1];h+='<div class="row"><span>'+esc(r[0])+'</span><div class="bar"><span class="a" style="width:'+r[1]+'%"></span><span class="b" style="width:'+r[2]+'%"></span></div><span class="chg'+(d<0?" dn":"")+'">'+r[1]+'→'+r[2]+'% '+(d<0?"▼"+(-d):"–")+'</span></div>'});
-      h+='</div>';
-    }
-    h+='<details class="more"><summary>자세히 보기</summary><dl><dt>상황</dt><dd>'+esc(p.s)+'</dd><dt>행동</dt><dd>'+esc(p.a)+'</dd></dl></details>';
-    if(p.sim)h+='<details class="more simbox" open><summary>손익분기 시뮬레이터</summary>'+simHTML()+'</details>';
-    return h+'</article>';
+    if(p.ratio){h+='<div class="ratio"><div class="label">실행비율 부서안 → 승인 (회색: 부서안, 갈색: 승인)</div>';
+      p.ratio.forEach(function(r){var d=r[2]-r[1];h+='<div class="row"><span>'+esc(r[0])+'</span><div class="bar"><span class="a" style="width:'+r[1]+'%"></span><span class="b" style="width:'+r[2]+'%"></span></div><span class="chg'+(d<0?" dn":"")+'">'+r[1]+'→'+r[2]+'% '+(d<0?"▼"+(-d):"–")+'</span></div>'});h+='</div>';}
+    h+='<details class="more"><summary>상황·행동 원문</summary><dl><dt>상황</dt><dd>'+esc(p.s)+'</dd><dt>행동</dt><dd>'+esc(p.a)+'</dd></dl></details>';
+    if(p.sim)h+='<details class="more simbox"><summary>손익분기 시뮬레이터</summary>'+simHTML()+'</details>';
+    return h;}
+    function inl(p){return p.facts.map(function(f){return '<span><b>'+esc(f[0])+'</b> '+esc(f[1])+'</span>'}).join('<i>·</i>')}
+  function card(p,ix){
+    return '<article class="li" id="c-'+p.id+'"><details><summary><span class="t"><b>'+esc(p.title)+'</b><small>'+esc(p.org)+' · '+esc(p.when)+'</small></span><span class="r">'+esc(p.r)+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status.indexOf("미시행")>=0?" gray":"")+'">'+esc(p.status)+'</span></summary><div class="body"><p class="kfl">'+inl(p)+'</p>'+extras(p)+'</div></details></article>';
   }
   function renderChips(){document.getElementById("chips").innerHTML=CATS.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
   function renderCards(){
     var list=P.filter(function(p){return cur==="전체"||p.cat===cur});
-    document.getElementById("cards").innerHTML=list.map(card).join("");
+    document.getElementById("cards").innerHTML=list.map(function(p,ix){return card(p,ix)}).join("");
     if(list.some(function(p){return p.sim}))initSim();
   }
   document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderChips();renderCards()});
