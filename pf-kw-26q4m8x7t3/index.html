@@ -265,7 +265,73 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 .simtag{display:inline-block;margin-left:8px;font-style:normal;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--surface);vertical-align:1px;white-space:nowrap}
 
 </style>
+<style>
+/* ===== 사례 상세 블록 ===== */
+.cb{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:12px;margin-top:10px}
+@media (max-width:700px){.cb{grid-template-columns:1fr}}
+.cb h5,.res h5{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:var(--accent);font-weight:700}
+.prob{background:var(--accent-soft);border-radius:10px;padding:16px 18px}
+.prob p{margin:0;font-size:14px;line-height:1.65}
+.acts{border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.acts ol{list-style:none;margin:0;padding:0;display:grid}
+.acts li{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
+.acts li:first-child{border-top:0;padding-top:2px}
+.acts .no{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--accent)}
+.res{background:#2f2820;color:#f4ede1;border-radius:10px;padding:16px 18px}
+.res h5{color:#d9c3a1}
+.res .rf{display:flex;flex-wrap:wrap;gap:10px 28px}
+.res .rf div{display:grid;gap:2px}
+.res .rf b{font-size:24px;line-height:1.15;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.res .rf>div>span{font-size:12px;color:#cdbfa8}
+.flowlab{font-size:12px;color:var(--muted);margin-bottom:4px}
+.evd{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:0}
+.evd b{color:var(--ink);font-weight:600}
+.evd svg{flex:none}
+/* ===== 대표 사례 ===== */
+.feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--surface)}
+@media (max-width:700px){.feat{grid-template-columns:1fr}}
+.feat .fl{padding:26px 28px;display:grid;gap:10px;align-content:center}
+.feat .fl .label{color:var(--accent);font-weight:700}
+.feat h3{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.3;letter-spacing:-.02em}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.feat .go2{font-size:14px;color:var(--accent);font-weight:600;border-bottom:1px solid var(--accent);justify-self:start}
+.feat .fr{background:var(--accent-soft);padding:24px 28px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:end}
+.feat .big{display:grid;gap:2px;align-self:center}
+.feat .big .label{color:var(--accent);font-weight:700}
+.feat .big strong{font-size:clamp(40px,6vw,58px);line-height:1;letter-spacing:-.03em}
+.feat .big small{font-size:13px;color:var(--muted)}
+.vbars{display:flex;gap:18px;align-items:flex-end;justify-content:center;height:150px}
+.vbars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.vbars i{display:block;width:46px;height:var(--h);align-self:end;background:#b9aa94;border-radius:6px 6px 0 0;transform-origin:bottom}
+.vbars i.hi{background:var(--accent)}
+.vbars span{font-size:12px;color:var(--muted);white-space:nowrap}
+.vbars em{font-style:normal;font-size:12px;font-family:var(--mono);color:var(--ink)}
+.feat:hover h3{color:var(--accent)}
+/* ===== 모션 ===== */
+@media (prefers-reduced-motion:no-preference){
+  .mo .rv{opacity:0;transform:translateY(22px) scale(.97)}
+  .mo .rv.in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .65s cubic-bezier(.2,.8,.25,1.25) var(--d,0ms),box-shadow .2s,border-color .2s}
+  .mo .grow i{transform:scaleY(0)}
+  .mo .grow.in i{transform:scaleY(1);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--d,0ms) + 250ms)}
+  .mo .grow.in i.hi{transition-delay:calc(var(--d,0ms) + 550ms)}
+  .mo .ratio .bar span{transform:scaleX(0);transform-origin:left}
+  .mo .ratio.in .bar span{transform:scaleX(1);transition:transform .9s cubic-bezier(.2,.8,.2,1) .15s}
+  .mo .ratio.in .bar .b{transition-delay:.45s}
+  .mo .flow li.in::before{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both calc(var(--d,0ms) + 200ms)}
+  @keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+  .tile.in:hover,.feat.in:hover,.tool.in:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(60,45,25,.12)}
+  .li.in{transition:opacity .5s ease var(--d,0ms),transform .6s cubic-bezier(.2,.8,.25,1.25) var(--d,0ms),background .2s}
+  .li summary{transition:background .2s}
+  .li summary .pill{transition:transform .2s}
+  .li details[open] > summary{background:var(--band)}
+  .hero h2 em{background:linear-gradient(90deg,var(--accent),#c49a5c,var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+  @keyframes shine{to{background-position:-200% 0}}
+  .hero mark{background:linear-gradient(transparent 60%,#f0d9b0 60%) no-repeat;background-size:0 100%;animation:hl 1s ease .9s forwards}
+  @keyframes hl{to{background-size:100% 100%}}
+}
+</style>
 <style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>
+<script>document.documentElement.classList.add("mo")</script>
 </head>
 <body>
 
@@ -353,15 +419,20 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 
 <section class="page" id="p-projects" hidden>
   <div class="crumb"><a class="back" href="#home">← 처음으로</a><h2>성과 사례</h2></div>
+  <a class="feat rv" href="#c-perf">
+    <div class="fl"><span class="label">대표 사례 · 경영기획</span><h3>전사 실적관리 체계 구축</h3><p>부서마다 다르던 수주·매출·수금 기준을 정하고, 계약서와 한 건씩 대조했습니다.</p><span class="go2">사례 보기 ↗</span></div>
+    <div class="fr"><div class="big"><span class="label">실제 수주잔액</span><strong>약 <span data-count>30</span>%</strong><small>기존 추정치 대비</small></div>
+      <div class="vbars grow" aria-label="기존 추정치를 100으로 볼 때 실제 잔액은 약 30"><div><em>100</em><i style="--h:110px"></i><span>기존 추정치</span></div><div><em>약 30</em><i class="hi" style="--h:33px"></i><span>실제 잔액</span></div></div></div>
+  </a>
   <div class="card-sec">
     <div class="sec-h"><h3>숫자로 보기</h3><p>수치마다 근거 문서를 함께 적었습니다.</p></div>
     <div class="nums">
-      <div><span class="label">실제 수주잔액 확인</span><span class="v">약 30<em>%</em></span><span class="d">기존 추정치 대비 실제 잔액 · 계약서 전수 대조</span><span class="src">실적관리 경영진 보고, 2024 · 이후 15개 부서 같은 기준 비교</span></div>
-      <div><span class="label">실행예산 시범 적용</span><span class="v">19.6<em>억 원</em></span><span class="d">4건 중 3건 실행비율 <b>▼2~6%p</b></span><span class="src">실행예산 보고자료, 2024.08–11</span></div>
-      <div><span class="label">위탁사업 신규 도입</span><span class="v">2<em>건</em></span><span class="d">보건 575회 기준 · 체계구축 목표 823회</span><span class="src">공단 위탁 약정·수당 책정표, 2025</span></div>
-      <div><span class="label">공공입찰 수주</span><span class="v">116<em>건</em></span><span class="d">2024년 입찰 924건 중 · 수주율 12.6%</span><span class="src">FY25 사업계획, 2024년 실적</span></div>
+      <div><span class="label">실제 수주잔액 확인</span><span class="v">약 <span data-count>30</span><em>%</em></span><span class="d">기존 추정치 대비 실제 잔액 · 계약서 전수 대조</span><span class="src">실적관리 경영진 보고, 2024 · 이후 15개 부서 같은 기준 비교</span></div>
+      <div><span class="label">실행예산 시범 적용</span><span class="v"><span data-count>19.6</span><em>억 원</em></span><span class="d">4건 중 3건 실행비율 <b>▼2~6%p</b></span><span class="src">실행예산 보고자료, 2024.08–11</span></div>
+      <div><span class="label">위탁사업 신규 도입</span><span class="v"><span data-count>2</span><em>건</em></span><span class="d">보건 575회 기준 · 체계구축 목표 823회</span><span class="src">공단 위탁 약정·수당 책정표, 2025</span></div>
+      <div><span class="label">공공입찰 수주</span><span class="v"><span data-count>116</span><em>건</em></span><span class="d">2024년 입찰 924건 중 · 수주율 12.6%</span><span class="src">FY25 사업계획, 2024년 실적</span></div>
       <div><span class="label">수당체계 개편안</span><span class="v">채택</span><span class="d">수행건수 연동, 2026년 시행</span><span class="src">기술지도요원 급여 책정안, 2025.11</span></div>
-      <div><span class="label">가이드북 용역 수주</span><span class="v">4<em>개사 경쟁</em></span><span class="d">실질 PM, 2026.03.31 준공</span><span class="src">한국수자원공사 기술제안 평가 결과</span></div>
+      <div><span class="label">가이드북 용역 수주</span><span class="v"><span data-count>4</span><em>개사 경쟁</em></span><span class="d">실질 PM, 2026.03.31 준공</span><span class="src">한국수자원공사 기술제안 평가 결과</span></div>
     </div>
   </div>
   <div class="card-sec">
@@ -448,7 +519,6 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     {id:"perf",ps:"부서마다 실적 집계 기준이 달라 보고 실적과 실제 잔액이 맞지 않음",pa:"기준 정립 → 계약서 전수 대조 → 15개 부서를 같은 기준으로 비교",cat:"경영기획",title:"전사 실적관리 체계 구축",org:"전략기획부",when:"2023.09–2025.06",status:"실행",wide:true,
      d:["상황: 수주·매출·수금 집계 기준이 부서마다 달라 부서별 손익 비교 자료 없음", "부서장과 수주·매출·수금 구분 기준 합의 후 영업지원 담당자에게 공유", "취합 자료를 계약서와 한 건씩 전수 대조", "「6개월 기성·수금 계획 총괄표」 작성, 차수별 갱신", "「생산성 및 원가분석 요약」으로 부서별 손익·1인당 생산성 비교", "손익 공개에 소극적인 부서는 직접 방문해 목적 설명"],
      r:"실제 수주잔액이 기존 추정치의 약 30%임을 확인해 경영진 보고, 주간·월간·연간 보고 양식으로 정착",
-     steps:["기준 정립","계약서 전수 대조","총괄표 갱신","손익·생산성 비교","경영진 보고"],
      facts:[["약 30%","실제 잔액 / 기존 추정치"],["15개","부서·조직 비교"],["5차","총괄표 갱신"],["3개","부서 자료 협조"]]},
     {id:"budget",ps:"용역별 원가를 확인할 체계가 없음",pa:"5단계 절차·편성기준을 만들고 시범 용역 4건에 먼저 적용",cat:"원가·재무",title:"용역별 실행예산·준공정산 관리체계",org:"전략기획부",when:"2024.07–2025.04",status:"실행",wide:true,
      d:["상황: 실행예산·정산 체계가 없어 용역별 원가 확인 불가", "5단계 관리 절차(편성·승인·수행·정산보고·정산승인) 수립", "편성기준 마련: 노무비 등급별 단가, 출장비, 본사관리비", "시범 용역 4건에 먼저 적용", "제출 후 2주 안에 검토해 대표이사 보고"],
@@ -505,8 +575,8 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     var h=(location.hash||"").slice(1);var jump=null;
     if(h.indexOf("c-")===0){jump=h;h="projects"}
     if(PAGES.indexOf(h)<0)h="home";
-    PAGES.forEach(function(t){document.getElementById("p-"+t).hidden=(t!==h)});
-    if(jump){var el=document.getElementById(jump);if(el){var dt=el.querySelector("details");if(dt)dt.open=true;el.scrollIntoView({block:"start"})}}else window.scrollTo(0,0);
+    PAGES.forEach(function(t){document.getElementById("p-"+t).hidden=(t!==h)});arm(document.getElementById("p-"+h));
+    if(jump){var el=document.getElementById(jump);if(el){var dt=el.querySelector("details");if(dt&&!dt.open){dt.open=true;openAnim(dt)}el.scrollIntoView({block:"start"})}}else window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show);
 
@@ -520,24 +590,67 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
   })();
 
   var cur="전체";
+  /* ===== 모션 엔진 ===== */
+  var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp(root){
+    root.querySelectorAll("[data-count]").forEach(function(el){
+      if(el.dataset.done)return;el.dataset.done=1;
+      var t=el.textContent,n=parseFloat(t.replace(/,/g,"")),dec=(t.split(".")[1]||"").length;
+      if(RM||isNaN(n))return;var t0=null,D=1100;
+      function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-k,3);el.textContent=(n*e).toFixed(dec);if(k<1)requestAnimationFrame(step);else el.textContent=t}
+      el.textContent=(0).toFixed(dec);requestAnimationFrame(step);
+    });
+  }
+  function reveal(el,i){el.style.setProperty("--d",(i*90)+"ms");el.classList.add("in");countUp(el);
+    setTimeout(function(){el.style.removeProperty("--d")},900+i*90);}
+  var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
+    var vis=es.filter(function(e){return e.isIntersecting}).map(function(e){return e.target});
+    vis.forEach(function(el,i){io.unobserve(el);reveal(el,i)});
+  },{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
+  function arm(scope){
+    var els=scope.querySelectorAll(".hero,.tiles>.tile,.card-sec,.nums>div,.job,.flow li,.tool,.feat,.vbars,.li.rv,.bd");
+    els.forEach(function(el){if(el.closest("details:not([open])")&&!el.matches(".li"))return;
+      el.classList.add("rv");el.classList.remove("in");if(el.classList.contains("vbars"))el.classList.add("grow");
+      el.querySelectorAll("[data-count]").forEach(function(c){delete c.dataset.done});
+      if(io&&!RM)io.observe(el);else el.classList.add("in");});
+  }
+  function openAnim(dt){
+    var b=dt.querySelector(":scope > .body");if(!b)return;
+    var items=b.querySelectorAll(".rv");items.forEach(function(el){el.classList.remove("in")});
+    items.forEach(function(el,i){setTimeout(function(){reveal(el,0)},RM?0:120+i*70)});
+    b.querySelectorAll("[data-count]").forEach(function(c){delete c.dataset.done});
+  }
+  document.addEventListener("click",function(e){
+    var sm=e.target.closest(".li details > summary");if(!sm)return;
+    var dt=sm.parentElement,b=dt.querySelector(":scope > .body");if(!b||RM||!b.animate)return;
+    e.preventDefault();
+    if(dt.open){var h=b.offsetHeight;var a=b.animate([{height:h+"px",opacity:1},{height:"0px",opacity:0}],{duration:320,easing:"cubic-bezier(.4,0,.2,1)"});b.style.overflow="hidden";a.onfinish=function(){dt.open=false;b.style.overflow=""};}
+    else{dt.open=true;var h2=b.scrollHeight;b.style.overflow="hidden";var a2=b.animate([{height:"0px",opacity:0},{height:h2+"px",opacity:1}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"});a2.onfinish=function(){b.style.overflow=""};openAnim(dt);if(dt.querySelector(".sim"))draw();}
+  });
+  document.addEventListener("toggle",function(e){var dt=e.target;if(dt.open&&dt.matches&&dt.matches(".li details")&&RM)openAnim(dt)},true);
 
-    function extras(p){var h='<dl class="sa"><dt>문제</dt><dd>'+esc(p.ps)+'</dd><dt>한 일</dt><dd>'+esc(p.pa)+'</dd></dl>';
-    if(p.steps)h+='<div class="steps">'+p.steps.map(function(s,i){return '<span>'+esc(s)+'</span>'+(i<p.steps.length-1?'<i>→</i>':'')}).join("")+'</div>';
-    if(p.ratio){h+='<div class="ratio"><div class="label">실행비율 부서안 → 승인 (회색: 부서안, 갈색: 승인)</div>';
+
+    var EV={perf:"실적관리 경영진 보고, 2024",budget:"실행예산 보고자료, 2024.08–11",plan:"FY25 사업계획",pay:"기술지도요원 급여 책정안, 2025.11",trust:"공단 위탁 약정·수당 책정표, 2025",system:"공단 위탁 약정·수당 책정표, 2025",kwater:"한국수자원공사 기술제안 평가 결과"};
+    function extras(p){
+    var sit=p.d[0].indexOf('상황: ')===0?p.d[0].slice(4):p.ps, acts=p.d.filter(function(x){return x.indexOf('상황: ')!==0});
+    var h='<div class="cb"><div class="prob rv"><h5>당시 문제</h5><p>'+esc(sit)+'</p></div><div class="acts rv"><h5>수행업무</h5><ol>'+acts.map(function(x,i){return '<li class="rv"><span class="no">'+(i<9?'0':'')+(i+1)+'</span><span>'+esc(x)+'</span></li>'}).join('')+'</ol></div></div>';
+    h+='<div class="res rv"><h5>적용 결과 · '+esc(p.status)+'</h5><div class="rf">'+p.facts.map(function(f){return '<div><b>'+esc(f[0]).replace(/^(약 |월 )?([0-9][0-9.,]*)/,function(m,a,n){return (a||'')+'<span data-count>'+n+'</span>'})+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div></div>';
+    if(p.steps)h+='<div class="rv"><div class="flowlab">관리 절차</div><div class="steps">'+p.steps.map(function(s,i){return '<span>'+esc(s)+'</span>'+(i<p.steps.length-1?'<i>→</i>':'')}).join("")+'</div></div>';
+    if(p.ratio){h+='<div class="ratio rv"><div class="label">실행비율 부서안 → 승인 (회색: 부서안, 갈색: 승인)</div>';
       p.ratio.forEach(function(r){var d=r[2]-r[1];h+='<div class="row"><span>'+esc(r[0])+'</span><div class="bar"><span class="a" style="width:'+r[1]+'%"></span><span class="b" style="width:'+r[2]+'%"></span></div><span class="chg'+(d<0?" dn":"")+'">'+r[1]+'→'+r[2]+'% '+(d<0?"▼"+(-d):"–")+'</span></div>'});h+='</div>';}
-    if(p.sim)h+='<div class="simbox">'+simHTML()+'</div>';
-    h+='<details class="more"><summary>세부 내용</summary><ul class="dd">'+p.d.map(function(x){var m=x.indexOf('상황: ')===0;return '<li'+(m?' class="sit"':'')+'>'+(m?'<b>상황</b> '+esc(x.slice(4)):esc(x))+'</li>'}).join('')+'</ul></details>';
-
+    if(p.sim)h+='<div class="simbox rv">'+simHTML()+'</div>';
+    if(EV[p.id])h+='<p class="evd rv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg><b>근거 자료</b>'+esc(EV[p.id])+'</p>';
     return h;}
     function inl(p){return p.facts.map(function(f){return '<span><b>'+esc(f[0])+'</b> '+esc(f[1])+'</span>'}).join('<i>·</i>')}
   function card(p,ix){
-    return '<article class="li" id="c-'+p.id+'"><details><summary><span class="t"><b>'+esc(p.title)+'</b><small>'+esc(p.org)+' · '+esc(p.when)+'</small></span><span class="r">'+esc(p.r)+(p.sim?'<em class="simtag">손익분기 시뮬레이터</em>':'')+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status.indexOf("미시행")>=0?" gray":"")+'">'+esc(p.status)+'</span></summary><div class="body"><p class="kfl">'+inl(p)+'</p>'+extras(p)+'</div></details></article>';
+    return '<article class="li rv" id="c-'+p.id+'"><details><summary><span class="t"><b>'+esc(p.title)+'</b><small>'+esc(p.org)+' · '+esc(p.when)+'</small></span><span class="r">'+esc(p.r)+(p.sim?'<em class="simtag">손익분기 시뮬레이터</em>':'')+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status.indexOf("미시행")>=0?" gray":"")+'">'+esc(p.status)+'</span></summary><div class="body">'+extras(p)+'</div></details></article>';
   }
   function renderChips(){document.getElementById("chips").innerHTML=CATS.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
   function renderCards(){
     var list=P.filter(function(p){return cur==="전체"||p.cat===cur});
     document.getElementById("cards").innerHTML=list.map(function(p,ix){return card(p,ix)}).join("");
     if(list.some(function(p){return p.sim}))initSim();
+    if(typeof arm==="function")arm(document.getElementById("cards"));
   }
   document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderChips();renderCards()});
 
