@@ -63,7 +63,7 @@ a:focus-visible,.btn:focus-visible,.chip:focus-visible,input:focus-visible,.them
 .hero p.short{display:none}
 @media(max-width:600px){.heroC .ht>p:not(.short){display:none}.hero p.short{display:block;font-size:15px}}
 .li .t small.role{font-family:var(--sans);font-size:11.5px;color:var(--accent);margin-top:2px}
-.li .t small.role::before{content:"내 역할 · ";color:var(--muted)}
+.li .t small.role::before{content:"담당 · ";color:var(--muted)}
 .grp{padding:10px 18px;font-size:12px;font-weight:700;color:var(--muted);background:var(--band);border-bottom:1px solid var(--line);letter-spacing:.02em}
 .res h5 .pill{margin-left:6px;font-size:11px;vertical-align:1px}
 .li summary .pill{font-weight:600}
@@ -662,7 +662,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
      ratio:[["동해발전",62,58],["동해청",85,79],["여수청",65,65],["군산항",89,87]],
      facts:[["2~6%p","실행비율 하향 (4건 중 3건)"],["19.6억 원","시범 4건 계약금액"]]},
     {id:"plan",role:"기안·작성",ps:"사업계획 양식이 없고 회계감사 대비 자료가 필요",pa:"4개 본부 목표 수립, 2024년 공공입찰 결과 집계",cat:"경영기획",title:"FY25 사업계획 수립",org:"전략기획부",when:"2024 하반기",status:"실행",
-     d:["상황: 사업계획 보고서·발표자료 양식 없음, 신용등급 상승 위한 회계감사 대비 자료 필요", "보고서·발표자료 양식 새로 설계", "4개 본부별 수주·매출·수금·인원·생산성 목표, 원가 절감 계획 수립", "2024년 공공입찰 결과 집계, 신용등급 하락(BB-→B-) 시 입찰 점수 영향 제시"],
+     d:["상황: 사업계획 보고서·발표자료 양식 없음, 신용등급 상승 위한 회계감사 대비 자료 필요", "보고서·발표자료 양식 새로 설계", "4개 본부별 수주·매출·수금·인원·생산성 목표, 원가 절감 계획 수립", "2024년 공공입찰 결과 집계, 신용등급 하락(BB+→B-) 시 입찰 점수 영향 제시"],
      r:"본부별 목표와 입찰 리스크를 한 문서로 정리",
      facts:[["924건","2024년 입찰 집계"],["4개","본부 목표"]]},
     {id:"eval",role:"기안·양식 제작",ps:"부서장·임원을 정기적으로 평가할 기준이 없음",pa:"정량·정성 배점, 연 4회 제출 일정, 양식 3종 설계",cat:"경영기획",title:"부서장·임원 성과평가 실시계획",org:"전략기획부",when:"2024.11",status:"기안",
@@ -770,7 +770,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     function vizHTML(p){
       var V={
         perf:function(){return '<h5>기존 추정치와 실제 잔액</h5><div class="cmp"><div class="r2"><span>기존 추정치</span><div class="bar"><span class="grow-x" style="width:100%;--k:0"></span></div><b>100</b></div><div class="r2"><span>실제 잔액</span><div class="bar"><span class="hi grow-x" style="width:30%;--k:1"></span></div><b>약 30</b></div></div><p class="note">기존 추정치 = 100 기준. 계약서 전수 대조 후 15개 부서·조직을 같은 기준으로 비교</p>'},
-        plan:function(){return '<h5>2024년 공공입찰 결과 집계</h5><div class="cmp"><div class="r2"><span>입찰</span><div class="bar"><span class="grow-x" style="width:100%;--k:0"></span></div><b>924건</b></div><div class="r2"><span>수주</span><div class="bar"><span class="hi grow-x" style="width:12.6%;--k:1"></span></div><b>116건</b></div></div><p class="note">신용등급 하락(BB-→B-) 시 입찰 점수 영향을 함께 제시</p>'},
+        plan:function(){return '<h5>2024년 공공입찰 결과 집계</h5><div class="cmp"><div class="r2"><span>입찰</span><div class="bar"><span class="grow-x" style="width:100%;--k:0"></span></div><b>924건</b></div><div class="r2"><span>수주</span><div class="bar"><span class="hi grow-x" style="width:12.6%;--k:1"></span></div><b>116건</b></div></div><p class="note">신용등급 하락(BB+→B-) 시 입찰 점수 영향을 함께 제시</p>'},
         eval:function(){function bar(lab,q,l,k){return '<div class="r2"><span>'+lab+'</span><div class="track"><span class="q grow-x" style="width:'+q+'%;--k:'+k+'">정량 '+q+'</span><span class="l grow-x" style="width:'+l+'%;--k:'+(k+1)+'">정성 '+l+'</span></div></div>'}
           var tl='<div class="tl">'+['1분기 제출','2분기 제출','3분기 제출','4분기 제출','연 1회 최종평가'].map(function(t,i){return '<div style="--k:'+i+'"'+(i===4?' class="fin"':'')+'><i></i><span>'+t+'</span></div>'}).join('')+'</div>';
           return '<h5>평가 배점과 연간 일정</h5><div class="hb">'+bar('부서장',80,20,0)+bar('임원',70,30,2)+'</div>'+tl+''},
@@ -863,12 +863,6 @@ document.querySelectorAll(".li details").forEach(function(d){st.push([d,"o",d.op
 document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")})});
 window.addEventListener("afterprint",function(){st.forEach(function(x){if(x[1]==="o")x[0].open=x[2];else x[0].hidden=x[1]})});
 })();
-</script>
-<script>
-/* 방문 집계: GoatCounter 코드가 정해지면 GC에 넣는다 (쿠키·개인정보 저장 없음) */
-(function(){var GC="";if(!GC||/^(localhost|127\.)/.test(location.hostname)||location.protocol==="file:")return;
-window.goatcounter={path:function(){return location.pathname+location.search}};
-var s=document.createElement("script");s.async=true;s.dataset.goatcounter="https://"+GC+".goatcounter.com/count";s.src="https://gc.zgo.at/count.js";document.head.appendChild(s);})();
 </script>
 </body>
 </html>
