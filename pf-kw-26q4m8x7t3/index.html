@@ -292,6 +292,12 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 }
 .nums.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.nums.n2 .v{font-size:38px}@media(max-width:600px){.nums.n2{grid-template-columns:1fr}}
 .toptag{display:inline-block;margin-right:6px;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--accent);color:var(--surface);vertical-align:2px}
+.lsn{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:1px dashed var(--line);border-radius:10px;padding:14px 16px;background:var(--band)}.lsn h5{margin:0 0 4px;font-size:12px;color:var(--accent)}.lsn p,.lsn ul{margin:0;font-size:13.5px}.lsn ul{padding-left:18px}@media(max-width:600px){.lsn{grid-template-columns:1fr}}
+.evf{margin:0;display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
+.evf img{width:100%;max-height:220px;object-fit:contain;object-position:left top;border-radius:6px;border:1px solid var(--line);background:#fff}
+.evf figcaption{font-size:13.5px;display:grid;gap:3px}.evf figcaption b{font-size:12px;color:var(--accent)}.evf figcaption span{font-size:12px;color:var(--muted)}
+@media(max-width:600px){.evf{grid-template-columns:1fr}}
+@media print{.evf img{max-height:160px}}
 </style>
 <style>
 /* ===== 사례 상세 블록 ===== */
@@ -653,11 +659,11 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 (function(){
   var CATS=["전체","경영기획","원가·재무","사업성·보상","협상·조율","용역 수행"];
   var P=[
-    {id:"perf",role:"기준 정립·데이터 검증 담당",top:true,ps:"부서마다 실적 집계 기준이 달라 보고 실적과 실제 잔액이 맞지 않음",pa:"기준 정립 → 계약서 전수 대조 → 15개 부서를 같은 기준으로 비교",cat:"경영기획",title:"전사 실적관리 체계 구축",org:"전략기획부",when:"2023.09–2025.06",status:"실행",wide:true,
+    {id:"perf",ev:["ev-perf.jpg","월간 경영실적 현황 양식","금액 가림"],role:"기준 정립·데이터 검증 담당",top:true,ps:"부서마다 실적 집계 기준이 달라 보고 실적과 실제 잔액이 맞지 않음",pa:"기준 정립 → 계약서 전수 대조 → 15개 부서를 같은 기준으로 비교",cat:"경영기획",title:"전사 실적관리 체계 구축",org:"전략기획부",when:"2023.09–2025.06",status:"실행",wide:true,
      d:["상황: 수주·매출·수금 집계 기준이 부서마다 달라 부서별 손익 비교 자료 없음", "부서장과 수주·매출·수금 구분 기준 합의 후 영업지원 담당자에게 공유", "취합 자료를 계약서와 한 건씩 전수 대조", "「6개월 기성·수금 계획 총괄표」 작성, 차수별 갱신", "「생산성 및 원가분석 요약」으로 부서별 손익·1인당 생산성 비교", "손익 공개에 소극적인 부서는 직접 방문해 목적 설명"],
      r:"실제 수주잔액이 기존 추정치의 약 30%임을 확인해 경영진 보고, 주간·월간·연간 보고 양식으로 정착",
      facts:[["약 30%","실제 잔액 / 기존 추정치"],["15개 부서·245명","손익·생산성 분석"],["5차","총괄표 갱신"],["3종","주간·월간·연간 보고"]]},
-    {id:"budget",role:"기안·양식 제작·검토·보고",top:true,ps:"용역별 원가를 확인할 체계가 없음",pa:"5단계 절차·편성기준을 만들고 시범 용역 4건에 먼저 적용",cat:"원가·재무",title:"용역별 실행예산·준공정산 관리체계",org:"전략기획부",when:"2024.07–2025.04",status:"실행",wide:true,
+    {id:"budget",lesson:["준공정산 결과는 대상 용역 기간(약 1~1.5년) 때문에 재직 중 확인하지 못함","작게 검증하고 근거를 쌓아 넓혀야 정착한다","사후 분석보다 사전 기준이 먼저다"],ev:["ev-budget.jpg","실행예산(준공정산) 보고서 총괄표 양식","금액 가림"],role:"기안·양식 제작·검토·보고",top:true,ps:"용역별 원가를 확인할 체계가 없음",pa:"5단계 절차·편성기준을 만들고 시범 용역 4건에 먼저 적용",cat:"원가·재무",title:"용역별 실행예산·준공정산 관리체계",org:"전략기획부",when:"2024.07–2025.04",status:"실행",wide:true,
      d:["상황: 실행예산·정산 체계가 없어 용역별 원가 확인 불가", "5단계 관리 절차(편성·승인·수행·정산보고·정산승인) 수립", "편성기준 마련: 노무비 등급별 단가, 출장비, 본사관리비", "시범 용역 4건에 먼저 적용", "제출 후 2주 안에 검토해 대표이사 보고"],
      r:"2025년 계약금액 2억 원 이상 전 용역으로 확대 시행",
      steps:["편성","승인","수행","정산보고","정산승인"],
@@ -675,7 +681,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
      d:["상황: 정액급+유류대 구조라 수행건수가 늘어도 급여에 미반영", "팀별 개인 업무성과로 기존 급여 대비 회사 손익 분석", "월 30건 기준 수행건수 연동 성과수당제 설계", "부서장안·본부장안 비교해 현업 의견 반영"],
      r:"개편안 채택, 2026년 시행",
      facts:[["월 30건","수당 기준"],["2026년","시행"]]},
-    {id:"trust",role:"사업성 검토·약정서 작성·수당 책정",top:true,ps:"외부 간호사를 투입할 때 수익이 나는지 불확실",pa:"월 수행횟수별 손익 시뮬레이션, 수당제·약정서 작성",cat:"사업성·보상",title:"민간위탁(보건) 사업성 검토·약정",org:"전략기획부 → 컨설팅지원부",when:"2025.01–2025.11",status:"실행",wide:true,sim:true,
+    {id:"trust",ev:["ev-trust.jpg","위탁 사업계획서 표지","충북북부지사 공모 제안 자료"],role:"사업성 검토·약정서 작성·수당 책정",top:true,ps:"외부 간호사를 투입할 때 수익이 나는지 불확실",pa:"월 수행횟수별 손익 시뮬레이션, 수당제·약정서 작성",cat:"사업성·보상",title:"민간위탁(보건) 사업성 검토·약정",org:"전략기획부 → 컨설팅지원부",when:"2025.01–2025.11",status:"실행",wide:true,sim:true,
      d:["상황: 한국산업안전보건공단 충북북부지사 위탁사업에 외부 간호사 투입 시 수익 여부 불확실", "월 수행횟수별 손익 시뮬레이션으로 손익분기점·적정 수행기준 산출", "기본급·실적 연동 수당제 설계", "외부 간호사 위탁 약정서 작성"],
      r:"2025년 신규 도입, 매월 실적 기준 수당 책정",
      facts:[["575회","수익분석 기준 (2인)"]]},
@@ -791,6 +797,8 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     if(p.steps)h+='<div class="rv"><div class="flowlab">관리 절차</div><div class="steps">'+p.steps.map(function(s,i){return '<span>'+esc(s)+'</span>'+(i<p.steps.length-1?'<i>→</i>':'')}).join("")+'</div></div>';
     if(p.ratio){h+='<div class="ratio rv"><div class="label">계약금액 대비 예산 비율: 부서안 → 승인 (회색: 부서안, 갈색: 승인)</div>';
       p.ratio.forEach(function(r){var d=r[2]-r[1];h+='<div class="row"><span>'+esc(r[0])+'</span><div class="bar"><span class="a" style="width:'+r[1]+'%"></span><span class="b" style="width:'+r[2]+'%"></span></div><span class="chg'+(d<0?" dn":"")+'">'+r[1]+'→'+r[2]+'% '+(d<0?"▼"+(-d):"–")+'</span></div>'});h+='</div>';}
+    if(p.ev)h+='<figure class="evf rv"><img src="'+p.ev[0]+'" alt="'+esc(p.ev[1])+'" loading="lazy"><figcaption><b>실제 작성 문서</b>'+esc(p.ev[1])+'<span>'+esc(p.ev[2])+'</span></figcaption></figure>';
+    if(p.lesson)h+='<div class="lsn rv"><div><h5>한계</h5><p>'+esc(p.lesson[0])+'</p></div><div><h5>배운 점</h5><ul>'+p.lesson.slice(1).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>';
     if(p.sim)h+='<div class="simbox rv">'+simHTML()+'</div>';
     return h;}
     function inl(p){return p.facts.map(function(f){return '<span><b>'+esc(f[0])+'</b> '+esc(f[1])+'</span>'}).join('<i>·</i>')}
