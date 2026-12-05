@@ -298,6 +298,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 .evf figcaption{font-size:13.5px;display:grid;gap:3px}.evf figcaption b{font-size:12px;color:var(--accent)}.evf figcaption span{font-size:12px;color:var(--muted)}
 @media(max-width:600px){.evf{grid-template-columns:1fr}}
 @media print{.evf img{max-height:160px}}
+.pb{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pb i{font-style:normal;font-size:12px;color:var(--muted);background:var(--band);border:1px solid var(--line);border-radius:999px;padding:1px 9px}.pb b{color:var(--accent)}
 </style>
 <style>
 /* ===== 사례 상세 블록 ===== */
@@ -802,8 +803,9 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     if(p.sim)h+='<div class="simbox rv">'+simHTML()+'</div>';
     return h;}
     function inl(p){return p.facts.map(function(f){return '<span><b>'+esc(f[0])+'</b> '+esc(f[1])+'</span>'}).join('<i>·</i>')}
+var SH={"perf": ["기준 제각각", "실제 잔액 약 30% 확인"], "budget": ["원가 확인 불가", "2억 원 이상 전 용역 확대"], "plan": ["양식 없음", "본부별 목표·입찰 리스크 정리"], "eval": ["평가 기준 없음", "배점·연 4회 일정 기안"], "pay": ["정액급 구조", "개편안 채택, 2026년 시행"], "trust": ["수익 불확실", "2025년 신규 도입"], "system": ["운영 기준 없음", "2025년 신규 도입"], "measure": ["정산 방식 공백", "지급 기한 45일 → 30일"], "kwater": ["역할별 가이드 부재", "4개사 경쟁 수주·준공"], "public": ["기준 제각각", "작업 1,534건 표준화"]};
   function card(p,ix){
-    return '<article class="li rv" id="c-'+p.id+'"><details><summary><span class="t"><b>'+(p.top?'<span class="toptag">대표</span>':'')+esc(p.title)+'</b><small class="wh">'+esc(p.when)+'</small><small class="role">'+esc(p.role)+'</small></span><span class="r"><small class="og">'+esc(p.org)+'</small>'+esc(p.r)+(p.sim?'<em class="simtag">손익분기 시뮬레이터</em>':'')+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status==="기안"?" gray":"")+'">'+(p.status==="기안"?"":"✓ ")+esc(p.status)+'</span></summary><div class="body">'+extras(p)+'</div></details></article>';
+    return '<article class="li rv" id="c-'+p.id+'"><details><summary><span class="t"><b>'+(p.top?'<span class="toptag">대표</span>':'')+esc(p.title)+'</b><small class="wh">'+esc(p.when)+'</small><small class="role">'+esc(p.role)+'</small></span><span class="r"><small class="og">'+esc(p.org)+'</small><span class="pb"><i>'+esc(SH[p.id][0])+'</i><b>→</b>'+esc(SH[p.id][1])+'</span>'+(p.sim?'<em class="simtag">손익분기 시뮬레이터</em>':'')+'</span><span class="n">'+esc(p.facts[0][0])+'<small>'+esc(p.facts[0][1])+'</small></span><span class="pill'+(p.status==="기안"?" gray":"")+'">'+(p.status==="기안"?"":"✓ ")+esc(p.status)+'</span></summary><div class="body">'+extras(p)+'</div></details></article>';
   }
   function renderChips(){document.getElementById("chips").innerHTML=CATS.map(function(c){return '<button class="chip" type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
   function renderCards(){
