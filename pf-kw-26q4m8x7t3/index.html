@@ -129,25 +129,22 @@ mark{background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-ra
 @media (max-width:640px){.job{grid-template-columns:1fr;gap:4px}}
 
 /* numbers */
-.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px}
-.nums>div{padding:18px;display:grid;gap:4px;align-content:start;text-align:center;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.nums>div:nth-child(3n){border-right:0}
-.nums>div:nth-last-child(-n+3){border-bottom:0}
-.nums .v{font-size:28px;font-weight:700;line-height:1.2}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nums>a{display:grid;grid-template-rows:auto auto 1fr auto auto auto;gap:4px;padding:18px 18px 14px;border:1px solid var(--line);border-radius:10px;background:var(--band);color:var(--ink);text-decoration:none;text-align:left}
+.nums .tg{justify-self:start;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 7px}
+.nums .t{font-size:14.5px;font-weight:600;line-height:1.45;margin:4px 0 6px}
+.nums .v{align-self:end;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--accent)}
 .nums .v em{font-style:normal;font-size:14px;font-weight:500;color:var(--muted);margin-left:3px}
-.nums .d{font-size:13px}
-.nums .d b{color:var(--down);font-weight:500}
-.nums .src{font-size:11px;color:var(--muted)}
+.nums .v .dn{font-size:20px;color:var(--down);margin-right:2px;vertical-align:4px}
+.nums .k{font-size:12.5px;font-weight:600}
+.nums .d{font-size:12.5px;color:var(--muted);line-height:1.5}
+.nums .w{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:11px;color:var(--muted);font-family:"IBM Plex Mono",monospace;display:flex;justify-content:space-between}
+.nums .w::after{content:"사례 보기 →";font-family:var(--sans,inherit);letter-spacing:0;color:var(--accent);font-weight:600}
 @media (max-width:720px){
   .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .nums>div{border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important}
-  .nums>div:nth-child(2n){border-right:0!important}
-  .nums>div:nth-last-child(-n+2){border-bottom:0!important}
 }
 @media (max-width:420px){
   .nums{grid-template-columns:1fr}
-  .nums>div{border-right:0!important;border-bottom:1px solid var(--line)!important}
-  .nums>div:last-child{border-bottom:0!important}
 }
 
 /* tables */
@@ -338,8 +335,8 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 
 /* ===== hover lift (마우스 있는 기기만) ===== */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .nums>div,.flow li,.golink,.btn.dlb,.back,.chain div,.res .rf div,.acts li,.stats div{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
-  .nums>div.in:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(60,45,25,.12);background:var(--surface);border-radius:8px;outline:1px solid var(--accent);position:relative;z-index:1}
+  .nums>a,.flow li,.golink,.btn.dlb,.back,.chain div,.res .rf div,.acts li,.stats div{transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+  .nums>a.in:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(60,45,25,.12);background:var(--surface);border-color:var(--accent)}
   .flow li.in:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(60,45,25,.12);border-color:var(--accent)}
   .golink:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(60,45,25,.12);border-color:var(--accent);color:var(--accent)}
   .btn.dlb:hover,.back:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(60,45,25,.15)}
@@ -475,7 +472,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     <div class="hk">
       <a class="kc big" href="#c-perf"><div class="bl"><span class="kl">실제 수주잔액</span><b>약 <span data-count>30</span><em>%</em></b><span class="kd">기존 추정치 대비 · 계약서 전수 대조</span></div>
         <div class="bars"><div class="hbar"><span>기존 추정치</span><i style="width:100%"></i><em>100</em></div><div class="hbar"><span>실제 잔액</span><i class="hi" style="width:30%"></i><em>약 30</em></div></div></a>
-      <a class="kc" href="#c-budget"><span class="kl">실행예산 시범 적용</span><b><span data-count>19.6</span><em>억 원</em></b><span class="kd">4건 중 3건 실행비율 2~6%p 하향</span></a>
+      <a class="kc" href="#c-budget"><span class="kl">실행예산 기준 수립</span><b><span style="color:var(--down)">▼</span>2~6<em>%p</em></b><span class="kd">시범 4건 중 3건 실행비율 하향</span></a>
       <a class="kc" href="#c-pay"><span class="kl">수당체계 개편안</span><b>채택</b><span class="kd">수행건수 연동 · 2026년 시행</span></a>
     </div>
   </div>
@@ -542,12 +539,12 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
   <div class="card-sec">
     <div class="sec-h"><h3>숫자로 보기</h3></div>
     <div class="nums">
-      <div><span class="label">실제 수주잔액 확인</span><span class="v">약 <span data-count>30</span><em>%</em></span><span class="d">기존 추정치 대비 실제 잔액 · 계약서 전수 대조</span><span class="src">실적관리 경영진 보고, 2024 · 이후 15개 부서 같은 기준 비교</span></div>
-      <div><span class="label">실행예산 시범 적용</span><span class="v"><span data-count>19.6</span><em>억 원</em></span><span class="d">4건 중 3건 실행비율 <b>▼2~6%p</b></span><span class="src">실행예산 보고자료, 2024.08–11</span></div>
-      <div><span class="label">위탁사업 신규 도입</span><span class="v"><span data-count>2</span><em>건</em></span><span class="d">보건 575회 기준 · 체계구축 목표 823회</span><span class="src">공단 위탁 약정·수당 책정표, 2025</span></div>
-      <div><span class="label">공공입찰 수주</span><span class="v"><span data-count>116</span><em>건</em></span><span class="d">2024년 입찰 924건 중 · 수주율 12.6%</span><span class="src">FY25 사업계획, 2024년 실적</span></div>
-      <div><span class="label">수당체계 개편안</span><span class="v">채택</span><span class="d">수행건수 연동, 2026년 시행</span><span class="src">기술지도요원 급여 책정안, 2025.11</span></div>
-      <div><span class="label">가이드북 용역 수주</span><span class="v"><span data-count>4</span><em>개사 경쟁</em></span><span class="d">실질 PM, 2026.03.31 준공</span><span class="src">한국수자원공사 기술제안 평가 결과</span></div>
+      <a href="#c-perf"><span class="tg">실적관리</span><b class="t">계약서를 한 건씩 대조해 실제 수주잔액 재산정</b><span class="v">약 <span data-count>30</span><em>%</em></span><span class="k">기존 추정치 대비</span><span class="d">이후 15개 부서 실적을 같은 기준으로 보고</span><span class="w">2024</span></a>
+      <a href="#c-budget"><span class="tg">원가</span><b class="t">용역별 실행예산 기준 수립·시범 적용</b><span class="v"><span class="dn">▼</span>2~6<em>%p</em></span><span class="k">4건 중 3건 실행비율 하향</span><span class="d">시범 적용 계약 19.6억 원</span><span class="w">2024.08–11</span></a>
+      <a href="#c-trust"><span class="tg">신규사업</span><b class="t">위탁사업 손익분기점 산출로 신규 도입 근거 마련</b><span class="v"><span data-count>575</span><em>회</em></span><span class="k">보건 분야 손익분기</span><span class="d">체계구축 목표 823회 · 신규 2건 도입</span><span class="w">2025</span></a>
+      <a href="#c-plan"><span class="tg">사업계획</span><b class="t">공공입찰 결과를 집계해 본부별 목표 수립</b><span class="v"><span data-count>924</span><em>건</em></span><span class="k">2024년 입찰 집계</span><span class="d">FY25 4개 본부 목표에 반영</span><span class="w">2024</span></a>
+      <a href="#c-pay"><span class="tg">보상</span><b class="t">수행건수 연동 수당체계 개편안 설계</b><span class="v">채택</span><span class="k">부서장안·본부장안 비교 후 확정</span><span class="d">월 30건 기준 · 2026년 시행</span><span class="w">2025.11</span></a>
+      <a href="#c-kwater"><span class="tg">용역 수행</span><b class="t">가이드북 용역 기술제안·수행</b><span class="v"><span data-count>4</span><em>개사 경쟁</em></span><span class="k">기술제안 평가로 수주</span><span class="d">실질 PM · 2026.03.31 준공</span><span class="w">2026.03</span></a>
     </div>
   </div>
   <div class="card-sec">
@@ -723,7 +720,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     vis.forEach(function(el,i){io.unobserve(el);reveal(el,i)});
   },{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
   function arm(scope){
-    var els=scope.querySelectorAll(".hero,.tiles>.tile,.card-sec,.nums>div,.job,.flow li,.tool,.feat,.vbars,.li.rv,.bd");
+    var els=scope.querySelectorAll(".hero,.tiles>.tile,.card-sec,.nums>a,.job,.flow li,.tool,.feat,.vbars,.li.rv,.bd");
     els.forEach(function(el){if(el.closest("details:not([open])")&&!el.matches(".li"))return;
       el.classList.add("rv");el.classList.remove("in");if(el.classList.contains("vbars"))el.classList.add("grow");
       el.querySelectorAll("[data-count]").forEach(function(c){delete c.dataset.done});
