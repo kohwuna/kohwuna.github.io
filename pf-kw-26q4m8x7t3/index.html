@@ -918,7 +918,7 @@ var SH={"perf": ["기준 제각각", "실제 잔액 약 30% 확인"], "budget": 
   function gloss(root){
     GL.forEach(function(g){
       if(root.querySelector('.term[data-t="'+g[0]+'"]'))return;
-      var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||p.closest("a,button,summary,script,style,svg,.term,.chain,dt,h2,h3,h4,h5,label,.out,.cnav"))return NodeFilter.FILTER_REJECT;return n.nodeValue.indexOf(g[0])>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+      var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||p.closest("a,button,summary,script,style,svg,.term,.chain,dt,h2,h3,h4,h5,label,.out,.cnav,figcaption")||/flex|grid/.test(getComputedStyle(p).display))return NodeFilter.FILTER_REJECT;return n.nodeValue.indexOf(g[0])>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
       var n=w.nextNode();if(!n)return;var i=n.nodeValue.indexOf(g[0]);var r=n.splitText(i);r.splitText(g[0].length);
       var sp=document.createElement("span");sp.className="term";sp.tabIndex=0;sp.dataset.t=g[0];sp.dataset.tip=g[1];sp.setAttribute("aria-label",g[0]+": "+g[1]);r.parentNode.replaceChild(sp,r);sp.textContent=g[0];
     });
