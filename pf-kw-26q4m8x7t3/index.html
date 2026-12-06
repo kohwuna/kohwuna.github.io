@@ -484,8 +484,8 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 }
 .flow1{margin:0 0 16px;padding:14px 18px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;font-size:15px;line-height:1.65}.flow1 b{color:var(--accent)}
 .endA{margin:28px 0 8px;padding:14px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.endA .lb{font-size:13px;color:var(--muted);margin-right:auto}.endA .lb b{color:var(--ink);font-weight:600;font-family:var(--mono);margin-left:8px}
-@media(max-width:600px){.endA .lb{width:100%}.endA .btn{flex:1 1 auto}}
+.endA .lb{font-size:13px;color:var(--muted);margin-right:auto;display:inline-flex;align-items:center;flex-wrap:wrap}.endA .btn.cp{height:28px;padding:0 10px;font-size:12px;margin-left:10px;flex:0 0 auto}.endA .lb b{color:var(--ink);font-weight:600;font-family:var(--mono);margin-left:8px}
+@media(max-width:600px){.endA .lb{width:100%}.endA .btn{flex:1 1 0}.endA .btn.cp{flex:0 0 auto}}
 @media print{.endA{display:none}}
 .endA .btn{gap:6px}.stk{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.6}.stk b{display:inline-block;margin-right:8px;font-size:12px;color:var(--accent)}
 #matrix .golink.pri{background:var(--accent-soft);border-color:var(--accent);font-weight:600}.cnt{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
@@ -495,6 +495,23 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 .cnav a:hover{background:var(--band)}.cnav a small{font-size:12px;color:var(--accent);font-weight:600}.cnav a b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cnav .cn-n{text-align:right}.cpos{font-family:var(--mono);font-size:12px;color:var(--muted)}
 @media(max-width:600px){.cnav{grid-template-columns:1fr 1fr}.cpos{display:none}.cnav a b{white-space:normal;font-size:13px}}@media print{.cnav{display:none}}
+.tlm{display:none;list-style:none;margin:0;padding:0 0 0 18px;position:relative}
+.tlm::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tlm li{position:relative;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;padding:10px 12px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px;background:var(--band)}
+.tlm li::before{content:"";position:absolute;left:-18px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tlm .pd{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tlm b{font-size:14.5px}.tlm em{font-style:normal;font-size:12.5px;color:var(--muted);align-self:center}
+.tlm li>span:last-child{grid-column:1/-1;font-size:13.5px}
+.tlm li.now{background:var(--accent);border-color:var(--accent);color:var(--surface)}.tlm li.now .pd,.tlm li.now em{color:#eadfcd}.tlm li.now::before{background:var(--accent)}
+@media(max-width:600px){.tlm{display:block}.board-box{display:none}}
+.li summary .n small{white-space:nowrap}
+@media(max-width:760px){.li>details>summary{grid-template-columns:1fr auto;grid-template-areas:"t pill" "t n" "r r"}.li .t{grid-area:t}.li .pill{grid-area:pill}.li .r{grid-area:r!important}.li .n{display:block!important;grid-area:n;justify-self:end;text-align:right;font-size:15px;line-height:1.2}.li .n small{display:none}}
+.fx{grid-column:1/-1;margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);font-size:12.5px;line-height:1.6;color:#e6d8c2}.fx b{margin-right:8px;color:#d9c3a1}
+.pdfp{justify-self:start;font-size:13.5px;font-weight:600;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:1px}
+.cl{color:var(--accent);text-decoration:none;font-weight:500}.cl:hover{text-decoration:underline}
+.term{border-bottom:1px dotted var(--accent);cursor:help}.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tip{position:fixed;z-index:60;max-width:240px;padding:8px 12px;border-radius:8px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.5;pointer-events:none;opacity:0;transition:opacity .15s}.tip.on{opacity:1}
+@media print{.tip,.pdfp{display:none}.term{border:0}}
 </style>
 <style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>
 <script>document.documentElement.classList.add("mo")</script>
@@ -552,6 +569,13 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
   <p class="flow1">경영지원부에서 <b>수당제도와 실적관리</b>를 맡았고, 판매 현장과 공공 용역 수행을 거쳐 전략기획부에서 <b>전사 실적·예산·사업계획</b>을 맡았습니다.</p>
   <div class="card-sec">
     <div class="sec-h"><h3>경력 한눈에 보기</h3><p>2018.05 – 2026.04 · 7년 6개월</p></div>
+    <ol class="tlm" aria-label="경력 연대표">
+      <li><span class="pd">2018.05–2019.12</span><b>투윈코리아</b><em>사원(계약직)</em><span>경영지원부 · 수당제도·실적관리</span></li>
+      <li><span class="pd">2020.06–2022.08</span><b>서조코퍼레이션</b><em>매니저</em><span>영업 · LG전자 가전제품 판매</span></li>
+      <li><span class="pd">2022.09–2023.08</span><b>(주)한국건설안전공사</b><em>대리 → 과장</em><span>안전컨설팅부 · 공공 용역 수행</span></li>
+      <li><span class="pd">2023.09–2025.06</span><b>(주)한국건설안전공사</b><span>전략기획부 · 실적·예산·사업계획</span></li>
+      <li class="now"><span class="pd">2025.07–2026.04</span><b>(주)한국건설안전공사</b><span>컨설팅지원부 · 본부 기획·용역 PM</span></li>
+    </ol>
     <div class="board-box"><div class="board">
       <div class="rh co r1">회사</div>
       <div class="co r1"><b>투윈코리아</b><span>사원(계약직)</span></div>
@@ -579,9 +603,9 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
         <p class="biz"><span>업종</span>건설·산업안전 엔지니어링 (안전진단·안전컨설팅·공공 용역)</p>
         <p class="meta" style="margin-bottom:6px">매출 약 180억 원 · 인원 약 200명 · 관계사 코스코 전적 기간(2024.12–2025.05, 수행 업무 동일) 포함</p>
         <ul>
-          <li><b>전략기획부</b>: 전사 실적관리 체계, 용역별 실행예산·준공정산 기준, FY25 사업계획, 성과평가 실시계획 기안, 위탁사업 사업성 검토·약정</li>
-          <li><b>컨설팅지원부</b>: 산업안전본부 실적관리, 기술지도부 수당체계 개편안(채택), 한국수자원공사 가이드북 용역 실질 PM</li>
-          <li><b>안전컨설팅부</b>: 공공기관 입찰·용역 수행(한국중부발전, 한국환경공단)</li>
+          <li><b>전략기획부</b>: <a class="cl" href="#c-perf">전사 실적관리 체계</a>, <a class="cl" href="#c-budget">용역별 실행예산·준공정산 기준</a>, <a class="cl" href="#c-plan">FY25 사업계획</a>, <a class="cl" href="#c-eval">성과평가 실시계획 기안</a>, <a class="cl" href="#c-trust">위탁사업 사업성 검토·약정</a></li>
+          <li><b>컨설팅지원부</b>: 산업안전본부 실적관리, <a class="cl" href="#c-pay">기술지도부 수당체계 개편안(채택)</a>, <a class="cl" href="#c-kwater">한국수자원공사 가이드북 용역 실질 PM</a></li>
+          <li><b>안전컨설팅부</b>: <a class="cl" href="#c-public">공공기관 입찰·용역 수행(한국중부발전, 한국환경공단)</a></li>
         </ul></div></div>
       <div class="job"><div class="when">2020.06–2022.08<br>2년 2개월</div><div>
         <h4>서조코퍼레이션 · 매니저</h4><p class="biz"><span>업종</span>가전제품 판매 인력 아웃소싱</p>
@@ -677,7 +701,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
   </div>
 </section>
 
-<div class="endA"><span class="lb">연락처<b>kohwuna@gmail.com</b></span><button class="btn" type="button" data-copymail>메일 주소 복사 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
+<div class="endA"><span class="lb">연락처<b>kohwuna@gmail.com</b><button class="btn cp" type="button" data-copymail title="메일 주소 복사">복사 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></span><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
 </div></main>
 
 
@@ -685,37 +709,37 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 (function(){
   var CATS=["전체","경영기획","원가·재무","사업성·보상","협상·조율","용역 수행"];
   var P=[
-    {id:"perf",stake:"손익 공개를 꺼리던 부서에 문책이 아닌 기준 정비라는 목적을 설명하고 직접 찾아가 자료를 받음",ev:["ev-perf.jpg","월간 경영실적 현황 양식","금액 가림"],role:"기준 정립·데이터 검증 담당",top:true,ps:"부서마다 실적 집계 기준이 달라 보고 실적과 실제 잔액이 맞지 않음",pa:"기준 정립 → 계약서 전수 대조 → 15개 부서를 같은 기준으로 비교",cat:"경영기획",title:"전사 실적관리 체계 구축",org:"전략기획부",when:"2023.09–2025.06",status:"실행",wide:true,
+    {id:"perf",fx:"약 30% = 계약서와 대조해 확인한 실제 남은 잔액 ÷ 부서 입력값을 합산한 기존 추정치",pg:["4","p.4–5"],stake:"손익 공개를 꺼리던 부서에 문책이 아닌 기준 정비라는 목적을 설명하고 직접 찾아가 자료를 받음",ev:["ev-perf.jpg","월간 경영실적 현황 양식","금액 가림"],role:"기준 정립·데이터 검증 담당",top:true,ps:"부서마다 실적 집계 기준이 달라 보고 실적과 실제 잔액이 맞지 않음",pa:"기준 정립 → 계약서 전수 대조 → 15개 부서를 같은 기준으로 비교",cat:"경영기획",title:"전사 실적관리 체계 구축",org:"전략기획부",when:"2023.09–2025.06",status:"실행",wide:true,
      d:["상황: 수주·매출·수금 집계 기준이 부서마다 달라 부서별 손익 비교 자료 없음", "부서장과 수주·매출·수금 구분 기준 합의 후 영업지원 담당자에게 공유", "취합 자료를 계약서와 한 건씩 전수 대조", "「6개월 기성·수금 계획 총괄표」 작성, 차수별 갱신", "「생산성 및 원가분석 요약」으로 부서별 손익·1인당 생산성 비교"],
      r:"실제 수주잔액이 기존 추정치의 약 30%임을 확인해 경영진 보고, 주간·월간·연간 보고 양식으로 정착",
      facts:[["약 30%","실제 잔액 / 기존 추정치"],["15개 부서·245명","손익·생산성 분석"],["5차","총괄표 갱신"],["3종","주간·월간·연간 보고"]]},
-    {id:"budget",stake:"부서가 낸 실행예산안을 편성기준으로 검토해 대표이사 승인 전에 조정함(4건 중 3건 하향)",lesson:["준공정산 결과는 대상 용역 기간(약 1~1.5년) 때문에 재직 중 확인하지 못함","작게 검증하고 근거를 쌓아 넓혀야 정착한다","사후 분석보다 사전 기준이 먼저다"],ev:["ev-budget.jpg","실행예산(준공정산) 보고서 총괄표 양식","금액 가림"],role:"기안·양식 제작·검토·보고",top:true,ps:"용역별 원가를 확인할 체계가 없음",pa:"5단계 절차·편성기준을 만들고 시범 용역 4건에 먼저 적용",cat:"원가·재무",title:"용역별 실행예산·준공정산 관리체계",org:"전략기획부",when:"2024.07–2025.04",status:"실행",wide:true,
+    {id:"budget",fx:"2~6%p = 부서안 예산 비율 − 승인 예산 비율 (예산 비율 = 실행예산 ÷ 계약금액, 4건 중 3건 하향)",pg:["6","p.6–7"],stake:"부서가 낸 실행예산안을 편성기준으로 검토해 대표이사 승인 전에 조정함(4건 중 3건 하향)",lesson:["준공정산 결과는 대상 용역 기간(약 1~1.5년) 때문에 재직 중 확인하지 못함","작게 검증하고 근거를 쌓아 넓혀야 정착한다","사후 분석보다 사전 기준이 먼저다"],ev:["ev-budget.jpg","실행예산(준공정산) 보고서 총괄표 양식","금액 가림"],role:"기안·양식 제작·검토·보고",top:true,ps:"용역별 원가를 확인할 체계가 없음",pa:"5단계 절차·편성기준을 만들고 시범 용역 4건에 먼저 적용",cat:"원가·재무",title:"용역별 실행예산·준공정산 관리체계",org:"전략기획부",when:"2024.07–2025.04",status:"실행",wide:true,
      d:["상황: 실행예산·정산 체계가 없어 용역별 원가 확인 불가", "5단계 관리 절차(편성·승인·수행·정산보고·정산승인) 수립", "편성기준 마련: 노무비 등급별 단가, 출장비, 본사관리비", "시범 용역 4건에 먼저 적용", "제출 후 2주 안에 검토해 대표이사 보고"],
      r:"2025년 계약금액 2억 원 이상 전 용역으로 확대 시행",
      steps:["편성","승인","수행","정산보고","정산승인"],
      ratio:[["동해발전",62,58],["동해청",85,79],["여수청",65,65],["군산항",89,87]],
      facts:[["2~6%p","계약금액 대비 예산 비율 하향 (4건 중 3건)"],["19.6억 원","시범 4건 계약금액"]]},
-    {id:"plan",role:"기안·작성",ps:"사업계획 양식이 없고 회계감사 대비 자료가 필요",pa:"4개 본부 목표 수립, 2024년 공공입찰 결과 집계",cat:"경영기획",title:"FY25 사업계획 수립",org:"전략기획부",when:"2024 하반기",status:"실행",
+    {id:"plan",pg:["8","p.8"],role:"기안·작성",ps:"사업계획 양식이 없고 회계감사 대비 자료가 필요",pa:"4개 본부 목표 수립, 2024년 공공입찰 결과 집계",cat:"경영기획",title:"FY25 사업계획 수립",org:"전략기획부",when:"2024 하반기",status:"실행",
      d:["상황: 사업계획 보고서·발표자료 양식 없음, 신용등급 상승 위한 회계감사 대비 자료 필요", "보고서·발표자료 양식 새로 설계", "4개 본부별 수주·매출·수금·인원·생산성 목표, 원가 절감 계획 수립", "2024년 공공입찰 결과 집계, 신용등급 하락(BB+→B-) 시 입찰 점수 영향 제시"],
      r:"본부별 목표와 입찰 리스크를 한 문서로 정리",
      facts:[["924건","2024년 입찰 집계"],["4개","본부 목표"]]},
-    {id:"eval",role:"기안·양식 제작",ps:"부서장·임원을 정기적으로 평가할 기준이 없음",pa:"정량·정성 배점, 연 4회 제출 일정, 양식 3종 설계",cat:"경영기획",title:"부서장·임원 성과평가 실시계획",org:"전략기획부",when:"2024.11",status:"기안",
+    {id:"eval",pg:["9","p.9"],role:"기안·양식 제작",ps:"부서장·임원을 정기적으로 평가할 기준이 없음",pa:"정량·정성 배점, 연 4회 제출 일정, 양식 3종 설계",cat:"경영기획",title:"부서장·임원 성과평가 실시계획",org:"전략기획부",when:"2024.11",status:"기안",
      d:["상황: 부서장·임원 정기 평가 기준 없음", "정량·정성 지표와 배점 설계", "S~D 등급을 100점으로 환산", "분기별 연 4회 제출, 연 1회 최종평가 일정 수립", "평가 양식 3종 작성"],
      r:"부서장 정량 80·정성 20, 임원 정량 70·정성 30",
      facts:[["연 4회","분기별 제출"],["3종","평가 양식"]]},
-    {id:"pay",role:"기안(현업 의견 반영)",ps:"정액급 구조라 수행건수가 급여에 반영되지 않음",pa:"손익 분석 후 월 30건 기준 수행건수 연동 수당 설계",cat:"사업성·보상",title:"기술지도부 수당체계 개편안",org:"컨설팅지원부",when:"2025.07–2025.11",status:"채택",
+    {id:"pay",pg:["11","p.11"],role:"기안(현업 의견 반영)",ps:"정액급 구조라 수행건수가 급여에 반영되지 않음",pa:"손익 분석 후 월 30건 기준 수행건수 연동 수당 설계",cat:"사업성·보상",title:"기술지도부 수당체계 개편안",org:"컨설팅지원부",when:"2025.07–2025.11",status:"채택",
      d:["상황: 정액급+유류대 구조라 수행건수가 늘어도 급여에 미반영", "팀별 개인 업무성과로 기존 급여 대비 회사 손익 분석", "월 30건 기준 수행건수 연동 성과수당제 설계", "부서장안·본부장안 비교해 현업 의견 반영"],
      r:"개편안 채택, 2026년 시행",
      facts:[["월 30건","수당 기준"],["2026년","시행"]]},
-    {id:"trust",stake:"외부 간호사 2인과 업무 범위·지급 기준·산출물을 약정서로 정하고, 수행횟수 기준 실적수당을 적용함",ev:["ev-trust.jpg","위탁 사업계획서 표지","충북북부지사 공모 제안 자료"],role:"사업성 검토·약정서 작성·수당 책정",top:true,ps:"외부 간호사를 투입할 때 수익이 나는지 불확실",pa:"월 수행횟수별 손익 시뮬레이션, 수당제·약정서 작성",cat:"사업성·보상",title:"민간위탁(보건) 사업성 검토·약정",org:"전략기획부 → 컨설팅지원부",when:"2025.01–2025.11",status:"실행",wide:true,sim:true,
+    {id:"trust",pg:["12","p.12–13"],stake:"외부 간호사 2인과 업무 범위·지급 기준·산출물을 약정서로 정하고, 수행횟수 기준 실적수당을 적용함",ev:["ev-trust.jpg","위탁 사업계획서 표지","충북북부지사 공모 제안 자료"],role:"사업성 검토·약정서 작성·수당 책정",top:true,ps:"외부 간호사를 투입할 때 수익이 나는지 불확실",pa:"월 수행횟수별 손익 시뮬레이션, 수당제·약정서 작성",cat:"사업성·보상",title:"민간위탁(보건) 사업성 검토·약정",org:"전략기획부 → 컨설팅지원부",when:"2025.01–2025.11",status:"실행",wide:true,sim:true,
      d:["상황: 한국산업안전보건공단 충북북부지사 위탁사업에 외부 간호사 투입 시 수익 여부 불확실", "월 수행횟수별 손익 시뮬레이션으로 손익분기점·적정 수행기준 산출", "기본급·실적 연동 수당제 설계", "외부 간호사 위탁 약정서 작성"],
      r:"2025년 신규 도입, 매월 실적 기준 수당 책정",
      facts:[["575회","수익분석 기준 (2인)"]]},
-    {id:"system",role:"약정서 작성·실행예산·수당 책정",ps:"공모 사업 수행요원의 운영 기준이 필요",pa:"위탁 약정서 작성, 구간별 기본급·수당 체계 설계",cat:"사업성·보상",title:"안전보건관리체계 구축 컨설팅(제조) 약정",org:"전략기획부 → 컨설팅지원부",when:"2025.02–2025.11",status:"실행",
+    {id:"system",pg:["14","p.14–15"],role:"약정서 작성·실행예산·수당 책정",ps:"공모 사업 수행요원의 운영 기준이 필요",pa:"위탁 약정서 작성, 구간별 기본급·수당 체계 설계",cat:"사업성·보상",title:"안전보건관리체계 구축 컨설팅(제조) 약정",org:"전략기획부 → 컨설팅지원부",when:"2025.02–2025.11",status:"실행",
      d:["상황: 한국산업안전보건공단 대전세종광역본부 공모 사업의 수행요원 운영 기준 필요", "수행요원 위탁 약정서 작성", "수행횟수 구간별 기본급·수당 체계 설계", "회당 단가·수익률로 적정 수행기준 검토"],
      r:"2025년 신규 도입",
      facts:[["823회","2025년 목표"]]},
-    {id:"measure",role:"쟁점 정리·절충안 도출·약정서 기안",ps:"계측 인력의 외부 법인 이동으로 정산 방식을 새로 정해야 함",pa:"쟁점을 상대안·회사안·절충안 표로 정리하고 약정서 기안",cat:"협상·조율",title:"계측 용역 수행 약정",org:"전략기획부",when:"2025.01–2025.02",status:"체결",
+    {id:"measure",pg:["16","p.16–17"],role:"쟁점 정리·절충안 도출·약정서 기안",ps:"계측 인력의 외부 법인 이동으로 정산 방식을 새로 정해야 함",pa:"쟁점을 상대안·회사안·절충안 표로 정리하고 약정서 기안",cat:"협상·조율",title:"계측 용역 수행 약정",org:"전략기획부",when:"2025.01–2025.02",status:"체결",
      d:["상황: 계측 인력의 외부 법인 이동으로 기존·신규 용역의 수행·정산 방식 재설정 필요", "쟁점(시기, 대금지급, 인력구성, 외주비, 기자재 등)을 상대안·회사안·절충안 표로 정리", "약정서 기안", "정산 검토 서식 배포, 지출 전 사전검토 절차 마련"],
      r:"대금 지급 기한 45일 → 30일 이내로 단계 조정",
      facts:[["12개","쟁점 정리"]]},
@@ -829,13 +853,14 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
     function extras(p){
     var sit=p.d[0].indexOf('상황: ')===0?p.d[0].slice(4):p.ps, acts=p.d.filter(function(x){return x.indexOf('상황: ')!==0});
     var h='<div class="cb"><div class="prob rv"><dl class="pw"><dt>수행 기간</dt><dd>'+esc(p.when)+'</dd><dt><span>부</span><span>서</span></dt><dd>'+esc(p.org)+'</dd></dl><h5>당시 문제</h5><p>'+esc(sit)+'</p></div><div class="acts rv"><h5>수행업무</h5><ol>'+acts.map(function(x,i){return '<li class="rv"><span class="no">'+(i<9?'0':'')+(i+1)+'</span><span>'+esc(x)+'</span></li>'}).join('')+'</ol>'+(p.stake?'<p class="stk"><b>협업·조율</b>'+esc(p.stake)+'</p>':'')+'</div>';
-    h+='<div class="res rv"><h5>적용 결과 <span class="pill'+(p.status==="기안"?" gray":"")+'">'+(p.status==="기안"?"":"✓ ")+esc(p.status)+'</span></h5><div class="rf n'+Math.min(4,p.facts.length)+'">'+p.facts.map(function(f){return '<div><b>'+esc(f[0]).replace(/^(약 |월 )?([0-9][0-9.,]*)/,function(m,a,n){return (a||'')+'<span data-count>'+n+'</span>'})+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div></div></div>'+vizHTML(p);
+    h+='<div class="res rv"><h5>적용 결과 <span class="pill'+(p.status==="기안"?" gray":"")+'">'+(p.status==="기안"?"":"✓ ")+esc(p.status)+'</span></h5><div class="rf n'+Math.min(4,p.facts.length)+'">'+p.facts.map(function(f){return '<div><b>'+esc(f[0]).replace(/^(약 |월 )?([0-9][0-9.,]*)/,function(m,a,n){return (a||'')+'<span data-count>'+n+'</span>'})+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div>'+(p.fx?'<p class="fx"><b>산식</b>'+esc(p.fx)+'</p>':'')+'</div></div>'+vizHTML(p);
     if(p.steps)h+='<div class="rv"><div class="flowlab">관리 절차</div><div class="steps">'+p.steps.map(function(s,i){return '<span>'+esc(s)+'</span>'+(i<p.steps.length-1?'<i>→</i>':'')}).join("")+'</div></div>';
     if(p.ratio){h+='<div class="ratio rv"><div class="label">계약금액 대비 예산 비율: 부서안 → 승인 (회색: 부서안, 갈색: 승인)</div>';
       p.ratio.forEach(function(r){var d=r[2]-r[1];h+='<div class="row"><span>'+esc(r[0])+'</span><div class="bar"><span class="a" style="width:'+r[1]+'%"></span><span class="b" style="width:'+r[2]+'%"></span></div><span class="chg'+(d<0?" dn":"")+'">'+r[1]+'→'+r[2]+'% '+(d<0?"▼"+(-d):"–")+'</span></div>'});h+='</div>';}
     if(p.ev)h+='<figure class="evf rv"><img src="'+p.ev[0]+'" alt="'+esc(p.ev[1])+'" loading="lazy"><figcaption><b>실제 작성 문서</b>'+esc(p.ev[1])+'<span>'+esc(p.ev[2])+'</span></figcaption></figure>';
     if(p.lesson)h+='<div class="lsn rv"><div><h5>한계</h5><p>'+esc(p.lesson[0])+'</p></div><div><h5>배운 점</h5><ul>'+p.lesson.slice(1).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>';
     if(p.sim)h+='<div class="simbox rv">'+simHTML()+'</div>';
+    if(p.pg)h+='<a class="pdfp rv" href="portfolio.pdf#page='+p.pg[0]+'" target="_blank" rel="noopener">포트폴리오 PDF '+esc(p.pg[1])+'에서 자세히 보기 ↗</a>';
     return h;}
     function inl(p){return p.facts.map(function(f){return '<span><b>'+esc(f[0])+'</b> '+esc(f[1])+'</span>'}).join('<i>·</i>')}
 var SH={"perf": ["기준 제각각", "실제 잔액 약 30% 확인"], "budget": ["원가 확인 불가", "2억 원 이상 전 용역 확대"], "plan": ["양식 없음", "본부별 목표·입찰 리스크 정리"], "eval": ["평가 기준 없음", "배점·연 4회 일정 기안"], "pay": ["정액급 구조", "개편안 채택, 2026년 시행"], "trust": ["수익 불확실", "2025년 신규 도입"], "system": ["운영 기준 없음", "2025년 신규 도입"], "measure": ["정산 방식 공백", "지급 기한 45일 → 30일"], "kwater": ["역할별 가이드 부재", "4개사 경쟁 수주·준공"], "public": ["기준 제각각", "작업 1,534건 표준화"]};
@@ -851,7 +876,7 @@ var SH={"perf": ["기준 제각각", "실제 잔액 약 30% 확인"], "budget": 
     if(list.some(function(p){return p.sim}))initSim();
     if(typeof arm==="function")arm(document.getElementById("cards"));
   }
-  document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderChips();renderCards()});
+  document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderChips();renderCards();glossAll()});
 
   var S={price:15,base:280,std:30,bonus:8,people:2,n:30};
   function simHTML(){
@@ -887,7 +912,28 @@ var SH={"perf": ["기준 제각각", "실제 잔액 약 30% 확인"], "budget": 
     document.querySelectorAll(".sim input").forEach(function(i){i.addEventListener("input",function(){var v=parseFloat(i.value);if(isNaN(v)||v<0)return;S[i.dataset.k]=i.dataset.k==="n"?Math.min(50,Math.round(v)):v;draw()})});
     draw();
   }
-  renderChips();renderCards();show();
+
+  /* 용어 풀이 */
+  var GL=[["수주잔액","계약은 했지만 아직 매출로 잡히지 않은 남은 계약 금액"],["실행예산","용역 하나를 수행하는 데 실제로 쓸 인건비·경비 계획"],["준공정산","용역이 끝난 뒤 실제로 쓴 비용을 실행예산과 맞춰 보는 정산"],["기성","공사·용역이 진행된 만큼 중간에 청구하는 대금"],["수금","청구한 대금을 실제로 받는 것"]];
+  function gloss(root){
+    GL.forEach(function(g){
+      if(root.querySelector('.term[data-t="'+g[0]+'"]'))return;
+      var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentElement;if(!p||p.closest("a,button,summary,script,style,svg,.term,.chain,dt,h2,h3,h4,h5,label,.out,.cnav"))return NodeFilter.FILTER_REJECT;return n.nodeValue.indexOf(g[0])>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP}});
+      var n=w.nextNode();if(!n)return;var i=n.nodeValue.indexOf(g[0]);var r=n.splitText(i);r.splitText(g[0].length);
+      var sp=document.createElement("span");sp.className="term";sp.tabIndex=0;sp.dataset.t=g[0];sp.dataset.tip=g[1];sp.setAttribute("aria-label",g[0]+": "+g[1]);r.parentNode.replaceChild(sp,r);sp.textContent=g[0];
+    });
+  }
+  var tip=document.createElement("div");tip.className="tip";tip.setAttribute("role","tooltip");document.body.appendChild(tip);var tipFor=null;
+  function showTip(t){tipFor=t;tip.textContent=t.dataset.tip;tip.classList.add("on");var r=t.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;var x=Math.max(8,Math.min(window.innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-h-8;if(y<8)y=r.bottom+8;tip.style.left=x+"px";tip.style.top=y+"px"}
+  function hideTip(){tipFor=null;tip.classList.remove("on")}
+  document.addEventListener("mouseover",function(e){var t=e.target.closest&&e.target.closest(".term");if(t)showTip(t)});
+  document.addEventListener("mouseout",function(e){var t=e.target.closest&&e.target.closest(".term");if(t&&!t.contains(e.relatedTarget))hideTip()});
+  document.addEventListener("focusin",function(e){if(e.target.classList&&e.target.classList.contains("term"))showTip(e.target)});
+  document.addEventListener("focusout",function(e){if(e.target.classList&&e.target.classList.contains("term"))hideTip()});
+  document.addEventListener("click",function(e){var t=e.target.closest(".term");if(t){e.stopPropagation();if(tipFor===t)hideTip();else showTip(t)}else if(tipFor)hideTip()},true);
+  window.addEventListener("scroll",function(){if(tipFor)hideTip()},{passive:true});
+  function glossAll(){document.querySelectorAll(".page").forEach(gloss)}
+  renderChips();renderCards();glossAll();show();
   (function(){var b=document.querySelector(".sb"),t=document.querySelector(".top");
     function f(){b.classList.toggle("show",window.scrollY>t.offsetHeight-10)}
     function a(){var h=(location.hash||"#home").slice(1);if(h.indexOf("c-")===0)h="projects";if(PAGES.indexOf(h)<0)h="home";b.querySelectorAll("[data-t]").forEach(function(e){e.classList.toggle("on",e.dataset.t===h);if(e.dataset.t===h)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current")})}
