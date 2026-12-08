@@ -340,6 +340,10 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 .sum{grid-template-columns:minmax(0,1fr);padding:16px 14px}.sum .go{flex-direction:column;align-items:stretch}.evb{width:100%}
 .evlay{padding:0}.evlay .lay{border-radius:0;min-height:100%}.evlay .in{padding:12px}}
 .hb3 .g{color:var(--muted)}.hb3 li>span>b{font-weight:700;color:var(--ink)}
+.hk .kc .kl::after{content:" →";font-weight:700}
+.tile.pri{background:var(--accent-soft);border-color:#d9cbb4}
+body.home .endA{display:none}
+.mail .ct{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 6px;line-height:1.6}.mail svg{display:none}
 </style>
 <style>
 /* ===== 사례 상세 블록 ===== */
@@ -612,7 +616,7 @@ body{padding-top:52px}.sb{background:#faf7f1;border-bottom:1px solid var(--line)
     <div class="id">
       <h1>고운 <small>Koh Wun</small></h1>
       <p class="intro">실적관리 · 사업계획 · 실행예산 기획자</p>
-      <p class="metaline"><span class="st"><i aria-hidden="true"></i>입사 지원 중</span><span class="sep" aria-hidden="true"></span><button type="button" class="mail" id="copymail" title="메일 주소 복사">kohwuna@gmail.com<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button><span class="toast" id="toast" role="status" aria-live="polite"></span></p>
+      <p class="metaline"><span class="st"><i aria-hidden="true"></i>입사 지원 중</span><span class="sep" aria-hidden="true"></span><button type="button" class="mail" id="copymail" title="메일 주소 복사">kohwuna@gmail.com<span class="ct">복사</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button><span class="toast" id="toast" role="status" aria-live="polite"></span></p>
     </div>
     <div class="stats">
       <div><b>7년 6개월</b><span>총 경력</span></div>
@@ -639,17 +643,17 @@ body{padding-top:52px}.sb{background:#faf7f1;border-bottom:1px solid var(--line)
     </ul>
   </div>
     <div class="hk">
-      <a class="kc big" href="#c-perf"><div class="bl"><span class="kl">실적관리 · 실제 수주잔액</span><b>약 <span data-count>30</span><em>%</em></b><span class="kd">부서 추정치를 100으로 보면,<br>계약서로 확인한 실제 잔액은 약 30</span></div>
+      <a class="kc big" href="#c-perf"><div class="bl"><span class="kl">실적관리 · 실제 수주잔액</span><b>약 <span data-count>30</span><em>%</em></b><span class="kd">부서 추정치 대비,<br>계약서로 확인한 실제 잔액</span></div>
         <div class="bars"><div class="hbar"><span>부서 추정치</span><i style="width:100%"></i><em>100</em></div><div class="hbar"><span>실제(계약서)</span><i class="hi" style="width:30%"></i><em>약 30</em></div></div></a>
-      <a class="kc" href="#c-plan"><span class="kl">사업계획 · FY25</span><b>4개<em>본부</em></b><span class="kd">본부별 목표 수립 · 2024년 공공입찰 924건 집계</span></a>
+      <a class="kc" href="#c-plan"><span class="kl">사업계획 · FY25</span><b><span data-count>924</span><em>건</em></b><span class="kd">2024년 공공입찰 집계 · 본부별 FY25 목표에 반영</span></a>
       <a class="kc" href="#c-budget"><span class="kl">실행예산 · 기준 수립</span><b><span style="color:var(--down)">▼</span>2~6<em>%p</em></b><span class="kd">시범 4건 중 3건, 계약금액 대비 예산 비율 하향</span></a>
     </div>
   </div>
   <div class="tiles">
     <a class="tile" href="#career"><h3>경력</h3><p>3개 회사, 7년 6개월 · 부서별 담당 업무</p><span class="go" aria-hidden="true">→</span></a>
-    <a class="tile" href="#projects"><h3>성과 사례</h3><p>실적관리부터 용역 PM까지 10건, 근거 수치 포함</p><span class="go" aria-hidden="true">→</span></a>
-    <a class="tile" href="#ai"><h3>AI 활용</h3><p>입찰 검토 절차, 이 페이지를 만든 방법</p><span class="go" aria-hidden="true">→</span></a>
-    <a class="tile" href="#education"><h3>학력·자격</h3><p>숭실대 안전융합대학원 석사 · 자격 2개</p><span class="go" aria-hidden="true">→</span></a>
+    <a class="tile pri" href="#projects"><h3>성과 사례</h3><p>실적관리부터 용역 PM까지 10건, 근거 수치 포함</p><span class="go" aria-hidden="true">→</span></a>
+    <a class="tile" href="#ai"><h3>AI 활용</h3><p>입찰 문서 AI 검토·원문 교차검증 절차, 이 페이지 제작 과정</p><span class="go" aria-hidden="true">→</span></a>
+    <a class="tile" href="#education"><h3>학력·자격</h3><p>숭실대 안전융합대학원 석사 · 컴활 1급 · ISO 45001 심사원</p><span class="go" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -857,7 +861,7 @@ body{padding-top:52px}.sb{background:#faf7f1;border-bottom:1px solid var(--line)
     if(h.indexOf("c-")===0){jump=h;h="projects"}
     if(PAGES.indexOf(h)<0)h="home";
     document.title=({career:"경력",projects:"성과 사례",ai:"AI 활용",education:"학력·자격"}[h]?({career:"경력",projects:"성과 사례",ai:"AI 활용",education:"학력·자격"}[h]+" · "):"")+"고운 기획 포트폴리오";
-    PAGES.forEach(function(t){document.getElementById("p-"+t).hidden=(t!==h)});arm(document.getElementById("p-"+h));
+    PAGES.forEach(function(t){document.getElementById("p-"+t).hidden=(t!==h)});document.body.classList.toggle("home",h==="home");arm(document.getElementById("p-"+h));
     if(jump){var el=document.getElementById(jump);if(el){var dt=el.querySelector("details");if(dt&&!dt.open){dt.open=true;openAnim(dt)}el.scrollIntoView({block:"start"});setTimeout(function(){el.scrollIntoView({block:"start",behavior:"smooth"})},700)}}else window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show);
