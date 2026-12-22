@@ -66,12 +66,13 @@ a:focus-visible,.btn:focus-visible,.chip:focus-visible,input:focus-visible{outli
 .grp{padding:10px 18px;font-size:12px;font-weight:700;color:var(--muted);background:var(--band);border-bottom:1px solid var(--line);letter-spacing:.02em}
 .res h5 .pill{margin-left:6px;font-size:12px;vertical-align:1px}
 .li summary .pill{font-weight:600}
-.dl{display:flex;gap:8px}
-body.home .dl{display:none}
+.dl{display:grid;gap:8px;align-content:center}
+.dl .btn{height:38px;width:150px}
 @media (max-width:700px){
   .top .wrap{grid-template-columns:52px minmax(0,1fr);gap:14px;padding-block:12px}
   .photo{width:52px;height:69px}
   .dl{display:none}
+  body.home .dl{display:grid;grid-column:1/-1;grid-template-columns:1fr 1fr}.dl .btn{width:auto}
 }
 
 /* ---------- pages ---------- */
@@ -224,7 +225,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 @media print{
   @page{size:A4;margin:12mm 10mm}
   html,body{background:#fff!important}
-  .sb,.dl,.crumb .back,.chips,.toast,.go,.acts-row,.tiles,.mail svg,.simbox{display:none!important}
+  .sb,.dl,.crumb .back,.chips,.toast,.go,.tiles,.mail svg,.simbox{display:none!important}
   .crumb{margin-top:6mm}
   *{box-shadow:none!important;animation:none!important;transition:none!important}
   .hero,.qa,.job,.li summary{break-inside:avoid}.li summary{break-after:avoid}
@@ -366,8 +367,6 @@ body{padding-top:52px}.sb{background:#faf7f1;border-bottom:1px solid var(--line)
 .hero .yr{margin-top:14px;font-size:16px;font-weight:600;color:var(--accent)}
 .hero .yr span{color:var(--muted);font-weight:500}
 .hero .ld{margin-top:10px;font-size:17px;line-height:1.7;max-width:46em}
-.acts-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.acts-row .btn{height:42px;padding:0 18px;font-size:14px;font-weight:600}
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
 .kpi a{display:grid;gap:3px;align-content:start;padding:14px 18px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;background:var(--band)}
 .kpi .kt{font-size:14px;font-weight:700;color:var(--accent)}
@@ -383,7 +382,7 @@ body{padding-top:52px}.sb{background:#faf7f1;border-bottom:1px solid var(--line)
 @media(max-width:700px){.hero h2{text-wrap:balance}.hero h2 br{display:none}.hero .ld{font-size:15.5px;line-height:1.6}
 .kpi{grid-template-columns:1fr;gap:8px;margin-top:18px}.kpi a{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px;gap:0 10px}.kpi a>*{grid-column:1}.kpi .go{grid-column:2;grid-row:1/span 3;align-self:center;font-size:0}.kpi .go::after{content:"→";font-size:16px}
 .tiles{grid-template-columns:1fr 1fr;gap:8px}.tiles a{padding:12px 14px}
-.acts-row{margin-top:14px}.acts-row .btn{flex:1 1 auto;padding:0 12px}.acts-row .btn.primary{flex-basis:100%}}
+}
 /* ===== 사례: 결론·역할 구분·협조 과정 ===== */
 .concl{margin-top:10px;font-size:17px;font-weight:700;line-height:1.55}
 .own,.coop{border-top:2px solid var(--ink);padding-top:12px}
@@ -458,7 +457,6 @@ img{max-width:100%}body{margin:0}
     <h2>실적과 원가를 관리하는 기준을 만들고, <br>현업에 정착시켰습니다.</h2>
     <p class="yr">기획·경영지원 4년 4개월 <span>· 총 경력 7년 6개월</span></p>
     <p class="ld">엔지니어링 기업에서 전사 실적관리 기준을 통합하고, 실행예산 제도를 설계했습니다. 시범 적용을 거쳐 계약금액 2억 원 이상 전 용역으로 확대됐습니다.</p>
-    <div class="acts-row"><a class="btn primary" href="#projects">성과 사례 보기</a><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
     <div class="kpi" aria-label="맡기실 수 있는 일과 근거">
       <a href="#c-perf"><span class="kt">실적 기준 정비</span><b>15개 부서</b><span>손익·생산성을 같은 기준으로 비교</span><span class="go">근거 사례 →</span></a>
       <a href="#c-budget"><span class="kt">원가 예산 제도 설계</span><b>2억 원 이상 <small>전 용역</small></b><span>시범 4건을 거쳐 계약금액 기준으로 확대</span><span class="go">근거 사례 →</span></a>
