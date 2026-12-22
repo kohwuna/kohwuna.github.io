@@ -224,10 +224,10 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
 @media print{
   @page{size:A4;margin:12mm 10mm}
   html,body{background:#fff!important}
-  .sb,.dl,.crumb .back,.chips,.toast,.go,.acts-row,.mail svg,.simbox{display:none!important}
+  .sb,.dl,.crumb .back,.chips,.toast,.go,.acts-row,.tiles,.mail svg,.simbox{display:none!important}
   .crumb{margin-top:6mm}
   *{box-shadow:none!important;animation:none!important;transition:none!important}
-  .hero,.fc,.can,.qa,.job,.li summary{break-inside:avoid}.li summary{break-after:avoid}
+  .hero,.qa,.job,.li summary{break-inside:avoid}.li summary{break-after:avoid}
   .li .body{break-inside:auto}
   .li .res,.li .viz,.li .prob,.li .acts{break-inside:avoid}
   .page{break-before:page}#p-home{break-before:auto}
@@ -361,36 +361,29 @@ body{padding-top:52px}.sb{background:#faf7f1;border-bottom:1px solid var(--line)
 @media print{.tip,.pdfp{display:none}.term{border:0}}
 
 /* ===== 첫 화면 ===== */
-.hero{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,4vw,44px)}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,2.6vw,32px) clamp(20px,3.4vw,40px)}
 .hero h2{font-size:clamp(25px,3.7vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.32}
 .hero .yr{margin-top:14px;font-size:16px;font-weight:600;color:var(--accent)}
 .hero .yr span{color:var(--muted);font-weight:500}
 .hero .ld{margin-top:10px;font-size:17px;line-height:1.7;max-width:46em}
 .acts-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .acts-row .btn{height:42px;padding:0 18px;font-size:14px;font-weight:600}
-.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:2px solid var(--ink)}
-.kpi a{display:grid;gap:4px;align-content:start;padding:16px 20px 4px;color:var(--ink);text-decoration:none;border-left:1px solid var(--line)}
-.kpi a:first-child{border-left:0;padding-left:0}
-.kpi b{font-size:clamp(21px,2.5vw,28px);line-height:1.25;letter-spacing:-.02em}
-.kpi b small{font-size:.62em;font-weight:600;letter-spacing:0;display:inline-block}
-.kpi span{font-size:14px;color:var(--muted)}
-.kpi .go,.fc .go{font-size:13px;font-weight:600;color:var(--accent)}
-.kpi a:hover b,.fc:hover h4{color:var(--accent)}
-.fc{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;padding:22px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
-.fc:first-child{border-top:0;padding-top:4px}.fc:last-child{padding-bottom:0}
-.fc .no{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--accent);line-height:1.7}
-.fc h4{margin:0;font-size:19px;line-height:1.45;letter-spacing:-.01em}
-.fc dl{margin:8px 0;display:grid;grid-template-columns:68px minmax(0,1fr);gap:5px 12px;font-size:15px;line-height:1.6}
-.fc dt{color:var(--muted);font-size:13px;padding-top:2px}.fc dd{margin:0}
-.fc dd.rs{font-weight:700}
-.more7{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
-.more7 h4{margin:0 0 6px;font-size:14px;color:var(--accent)}
-.more7 a{display:grid;gap:1px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
-.more7 a b{font-size:15px;font-weight:600}.more7 a span{font-size:13.5px;color:var(--muted)}.more7 a:hover b{color:var(--accent)}
-@media(max-width:700px){.hero h2{text-wrap:balance}.hero h2 br{display:none}.more7{grid-template-columns:1fr;gap:22px}.hero .ld{font-size:16px}
-.kpi{grid-template-columns:1fr;margin-top:24px}.kpi a{border-left:0;border-top:1px solid var(--line);padding:12px 0;grid-template-columns:minmax(0,1fr) auto}.kpi a:first-child{border-top:0}.kpi a>span:not(.go){grid-column:1}.kpi .go{grid-row:1/span 2;grid-column:2;align-self:center}
-.fc{grid-template-columns:minmax(0,1fr)}.fc .no{line-height:1.2}.fc h4{font-size:18px}.fc dl{grid-template-columns:56px minmax(0,1fr)}
-.acts-row .btn{flex:1 1 auto;padding:0 12px}.acts-row .btn.primary{flex-basis:100%}}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.kpi a{display:grid;gap:3px;align-content:start;padding:14px 18px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;background:var(--band)}
+.kpi .kt{font-size:14px;font-weight:700;color:var(--accent)}
+.kpi b{font-size:clamp(20px,2.3vw,26px);line-height:1.3;letter-spacing:-.02em}
+.kpi b small{font-size:.65em;font-weight:600;letter-spacing:0;display:inline-block}
+.kpi span{font-size:13.5px;color:var(--muted)}
+.kpi .go{font-size:13px;font-weight:600;color:var(--accent)}
+.kpi a:hover,.tiles a:hover{border-color:var(--accent)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tiles a{display:grid;gap:2px;align-content:start;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.tiles b{font-size:16px}.tiles b::after{content:" →";color:var(--accent)}.tiles span{font-size:13px;color:var(--muted)}
+#p-home{gap:14px}body.home .endA{display:none}
+@media(max-width:700px){.hero h2{text-wrap:balance}.hero h2 br{display:none}.hero .ld{font-size:15.5px;line-height:1.6}
+.kpi{grid-template-columns:1fr;gap:8px;margin-top:18px}.kpi a{grid-template-columns:minmax(0,1fr) auto;padding:10px 14px;gap:0 10px}.kpi a>*{grid-column:1}.kpi .go{grid-column:2;grid-row:1/span 3;align-self:center;font-size:0}.kpi .go::after{content:"→";font-size:16px}
+.tiles{grid-template-columns:1fr 1fr;gap:8px}.tiles a{padding:12px 14px}
+.acts-row{margin-top:14px}.acts-row .btn{flex:1 1 auto;padding:0 12px}.acts-row .btn.primary{flex-basis:100%}}
 /* ===== 사례: 결론·역할 구분·협조 과정 ===== */
 .concl{margin-top:10px;font-size:17px;font-weight:700;line-height:1.55}
 .own,.coop{border-top:2px solid var(--ink);padding-top:12px}
@@ -412,10 +405,6 @@ body{padding-top:52px}.sb{background:#faf7f1;border-bottom:1px solid var(--line)
 .lsn{grid-template-columns:minmax(0,1fr)}
 .qa{border-top:2px solid var(--ink);padding-top:12px;margin-top:8px}.qa h5{margin:0 0 8px;font-size:13px;color:var(--accent)}
 .qa dl{display:block;font-size:14.5px;line-height:1.65}.qa dt{font-size:14.5px;color:var(--ink);padding:0}.qa dd{margin:2px 0 14px}.qa dd:last-child{margin-bottom:4px}
-.can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.can a{display:grid;gap:4px;align-content:start;color:var(--ink);text-decoration:none;border-top:2px solid var(--ink);padding-top:12px}
-.can b{font-size:16px}.can p{font-size:14px;line-height:1.6}.can span{font-size:13px;font-weight:600;color:var(--accent)}.can a:hover b{color:var(--accent)}
-@media(max-width:700px){.can{grid-template-columns:1fr;gap:18px}}
 /* ===== 실무 역량 ===== */
 #skt td:first-child{font-weight:700;white-space:nowrap}
 .made summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--accent)}.made .flow{margin-top:14px}
@@ -469,29 +458,19 @@ img{max-width:100%}body{margin:0}
     <h2>실적과 원가를 관리하는 기준을 만들고, <br>현업에 정착시켰습니다.</h2>
     <p class="yr">기획·경영지원 4년 4개월 <span>· 총 경력 7년 6개월</span></p>
     <p class="ld">엔지니어링 기업에서 전사 실적관리 기준을 통합하고, 실행예산 제도를 설계했습니다. 시범 적용을 거쳐 계약금액 2억 원 이상 전 용역으로 확대됐습니다.</p>
-    <div class="acts-row"><a class="btn primary" href="#projects">성과 사례 보기</a><a class="btn dlb" href="summary.pdf" download="고운_대표사례_1장요약.pdf">1장 요약 PDF ↓</a><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
-    <div class="kpi">
-      <a href="#c-perf"><b>15개 부서</b><span>손익·생산성 비교 기준 통합</span><span class="go">실적관리 →</span></a>
-      <a href="#c-budget"><b>2억 원 이상 <small>전 용역</small></b><span>실행예산 관리제도 적용 범위(계약금액 기준)</span><span class="go">실행예산 →</span></a>
-      <a href="#c-plan"><b>4개 본부</b><span>FY25 수주·매출·수금 등 목표 수립</span><span class="go">사업계획 →</span></a>
+    <div class="acts-row"><a class="btn primary" href="#projects">성과 사례 보기</a><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
+    <div class="kpi" aria-label="맡기실 수 있는 일과 근거">
+      <a href="#c-perf"><span class="kt">실적 기준 정비</span><b>15개 부서</b><span>손익·생산성을 같은 기준으로 비교</span><span class="go">근거 사례 →</span></a>
+      <a href="#c-budget"><span class="kt">원가 예산 제도 설계</span><b>2억 원 이상 <small>전 용역</small></b><span>시범 4건을 거쳐 계약금액 기준으로 확대</span><span class="go">근거 사례 →</span></a>
+      <a href="#c-plan"><span class="kt">사업계획 수립</span><b>4개 본부</b><span>FY25 수주·매출·수금 등 목표 수립</span><span class="go">근거 사례 →</span></a>
     </div>
   </div>
-  <div class="card-sec">
-    <div class="sec-h"><h3>대표 사례 3건</h3></div>
-    <div id="feat"></div>
-  </div>
-  <div class="card-sec">
-    <div class="sec-h"><h3>맡기실 수 있는 일</h3><p>모두 직접 해 본 업무입니다</p></div>
-    <div class="can">
-      <a href="#c-perf"><b>실적 기준 정비</b><p>부서마다 다른 집계 기준을 합의해 하나로 맞추고, 정기 보고 양식으로 만드는 일</p><span>근거: 전사 실적관리 →</span></a>
-      <a href="#c-budget"><b>원가 예산 제도 설계</b><p>편성기준과 승인·정산 절차를 만들고, 시범 적용 후 확대하는 일</p><span>근거: 실행예산 →</span></a>
-      <a href="#c-plan"><b>사업계획 수립</b><p>본부별 목표와 원가 절감 계획, 입찰 리스크를 한 문서로 정리하는 일</p><span>근거: FY25 사업계획 →</span></a>
-    </div>
-  </div>
-  <div class="card-sec">
-    <div class="sec-h"><h3>다른 사례 7건</h3></div>
-    <div class="more7" id="more7"></div>
-  </div>
+  <nav class="tiles" aria-label="둘러보기">
+    <a href="#projects"><b>성과 사례</b><span>대표 3건 포함 10건</span></a>
+    <a href="#career"><b>경력</b><span>3개 회사, 부서별 업무</span></a>
+    <a href="#skills"><b>실무 역량</b><span>도구별 결과물, AI 입찰 검토</span></a>
+    <a href="#education"><b>학력·자격</b><span>안전융합대학원 석사, 컴활 1급</span></a>
+  </nav>
 </section>
 
 <section class="page" id="p-career" hidden>
@@ -622,7 +601,7 @@ img{max-width:100%}body{margin:0}
   </div>
 </section>
 
-<div class="endA"><span class="lb">연락처<b>kohwuna@gmail.com</b><button class="btn cp" type="button" data-copymail title="메일 주소 복사">복사 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></span><a class="btn dlb" href="summary.pdf" download="고운_대표사례_1장요약.pdf">1장 요약 PDF ↓</a><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
+<div class="endA"><span class="lb">연락처<b>kohwuna@gmail.com</b><button class="btn cp" type="button" data-copymail title="메일 주소 복사">복사 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></span><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
 </div></main>
 
 
@@ -630,20 +609,20 @@ img{max-width:100%}body{margin:0}
 (function(){
   var CATS=["전체","경영기획","원가·재무","사업성·보상","협상·조율","용역 수행"];
   var P=[
-    {id:"perf",qa:[["약 30%는 수주잔액이 그만큼 줄었다는 뜻인가요?","아닙니다. 부서 입력값을 합산한 기존 추정치를 계약서와 대조해 보니, 실제 남은 잔액이 추정치의 약 30%였다는 뜻입니다. 추정치에 이미 매출로 잡힌 금액과 종료된 계약이 섞여 있었습니다."],["만든 기준은 계속 쓰였나요?","주간·월간·연간 경영진 보고 양식으로 정착했고, 6개월 기성·수금 계획 총괄표는 5차까지 갱신했습니다."]],tier:1,hl:"15개 부서의 손익과 생산성을 같은 기준으로 비교할 수 있게 했습니다",mine:"부서장과 구분 기준 합의, 계약서 대조, 보고 양식 설계",out:"주간·월간·연간 경영진 보고 양식으로 정착",ev2:"계약서로 확인한 실제 수주잔액은 기존 추정치의 약 30%",
+    {id:"perf",qa:[["약 30%는 수주잔액이 그만큼 줄었다는 뜻인가요?","아닙니다. 부서 입력값을 합산한 기존 추정치를 계약서와 대조해 보니, 실제 남은 잔액이 추정치의 약 30%였다는 뜻입니다. 추정치에 이미 매출로 잡힌 금액과 종료된 계약이 섞여 있었습니다."],["만든 기준은 계속 쓰였나요?","주간·월간·연간 경영진 보고 양식으로 정착했고, 6개월 기성·수금 계획 총괄표는 5차까지 갱신했습니다."]],tier:1,hl:"15개 부서의 손익과 생산성을 같은 기준으로 비교할 수 있게 했습니다",
      own:[["기준 정립","부서장과 합의해 본인이 정리, 영업지원 담당자에게 공유"],["자료 제출","각 부서"],["대조·분석","본인"],["보고","본인이 경영진에 보고"]],
      coop:[["필요했던 이유","부서를 같은 기준으로 비교하려면 손익 자료가 필요했지만, 일부 부서는 공개에 소극적이었습니다."],["설득한 방법","직접 찾아가 목적이 문책이 아니라 회사의 재무 현황을 정확히 파악하는 데 있다고 설명했습니다."],["확보한 협조","손익 자료를 제출받아 부서별 손익과 1인당 생산성을 비교했습니다."]],fx:"약 30% = 계약서와 대조해 확인한 실제 남은 잔액 ÷ 부서 입력값을 합산한 기존 추정치. 잔액이 줄어든 비율이 아니라 추정치와 실제의 차이입니다",pg:["4","p.4–5"],ev:["ev-perf-2.jpg","월간 경영실적 현황 양식","회사명·금액 가림"],role:"기준 정립·데이터 검증 담당",ps:"부서마다 실적 집계 기준이 달라 보고 실적과 실제 잔액이 맞지 않음",pa:"기준 정립 → 계약서 전수 대조 → 15개 부서를 같은 기준으로 비교",cat:"경영기획",title:"전사 실적관리 체계 구축",org:"전략기획부",when:"2023.09–2025.06",status:"실행",wide:true,
      d:["상황: 수주·매출·수금 집계 기준이 부서마다 달라 부서별 손익 비교 자료 없음", "부서장과 수주·매출·수금 구분 기준 합의 후 영업지원 담당자에게 공유", "취합 자료를 계약서와 한 건씩 전수 대조", "「6개월 기성·수금 계획 총괄표」 작성, 차수별 갱신", "「생산성 및 원가분석 요약」으로 부서별 손익·1인당 생산성 비교"],
      r:"실제 수주잔액이 기존 추정치의 약 30%임을 확인해 경영진 보고, 주간·월간·연간 보고 양식으로 정착",
      facts:[["15개 부서","손익·생산성 비교"],["약 30%","추정치 대비 실제 잔액"],["5차","총괄표 갱신"],["3종","주간·월간·연간 보고"]]},
-    {id:"budget",qa:[["실제로 원가가 줄었나요?","준공정산 결과는 대상 용역 기간이 약 1~1.5년이어서 재직 중 확인하지 못했습니다. 확인된 것은 시범 4건 중 3건의 승인 예산 비율 하향과 전 용역 확대 시행입니다."],["예산 검토 때문에 사업이 늦어지지는 않았나요?","그런 부담이 생기지 않도록 제출 후 2주 안에 검토를 마치고 대표이사에게 보고하는 원칙을 지켰습니다."]],tier:1,hl:"용역 4건에 시범 적용한 실행예산 제도, 계약금액 2억 원 이상 전 용역으로 확대",mine:"제도 기안, 편성기준·양식 제작, 부서안 검토, 대표이사 보고",out:"2025년 계약금액 2억 원 이상 전 용역으로 확대 시행",ev2:"시범 4건 중 3건에서 승인 예산 비율이 부서안보다 2~6%p 낮아짐",
+    {id:"budget",qa:[["실제로 원가가 줄었나요?","준공정산 결과는 대상 용역 기간이 약 1~1.5년이어서 재직 중 확인하지 못했습니다. 확인된 것은 시범 4건 중 3건의 승인 예산 비율 하향과 전 용역 확대 시행입니다."],["예산 검토 때문에 사업이 늦어지지는 않았나요?","그런 부담이 생기지 않도록 제출 후 2주 안에 검토를 마치고 대표이사에게 보고하는 원칙을 지켰습니다."]],tier:1,hl:"용역 4건에 시범 적용한 실행예산 제도, 계약금액 2억 원 이상 전 용역으로 확대",
      own:[["제도 기안·양식","본인"],["예산 작성","사업부서"],["검토·보고","본인(전략기획부)"],["승인","대표이사"]],fx:"2~6%p = 부서안 예산 비율 − 승인 예산 비율 (예산 비율 = 실행예산 ÷ 계약금액, 4건 중 3건 하향). 승인 단계의 예산 조정이며 실제 원가 절감액이 아닙니다",pg:["6","p.6–7"],stakeT:"판단 기준",stake:"투입 인력 일수, 출장비 사내규정 준수, 외주비와 품의 금액의 일치 여부를 확인함. 3건은 낮춰 승인됐고 1건은 부서안 그대로 승인됨",lesson:["작게 검증하고 근거를 쌓아 넓혀야 정착한다","사후 분석보다 사전 기준이 먼저다"],ev:["ev-budget.jpg","실행예산(준공정산) 보고서 총괄표 양식","금액 가림"],role:"기안·양식 제작·검토·보고",ps:"용역별 원가를 확인할 체계가 없음",pa:"5단계 절차·편성기준을 만들고 시범 용역 4건에 먼저 적용",cat:"원가·재무",title:"용역별 실행예산·준공정산 관리체계",org:"전략기획부",when:"2024.07–2025.04",status:"실행",wide:true,
      d:["상황: 실행예산·정산 체계가 없어 용역별 원가 확인 불가", "5단계 관리 절차(편성·승인·수행·정산보고·정산승인) 수립", "편성기준 마련: 노무비 등급별 단가, 출장비, 본사관리비", "시범 용역 4건에 먼저 적용", "제출 후 2주 안에 검토해 대표이사 보고"],
      r:"2025년 계약금액 2억 원 이상 전 용역으로 확대 시행",
      steps:["편성","승인","수행","정산보고","정산승인"],
      ratio:[["용역 A",62,58],["용역 B",85,79],["용역 C",65,65],["용역 D",89,87]],
      facts:[["2억 원 이상","전 용역으로 확대"],["2~6%p","승인 예산 비율 하향 (4건 중 3건)"],["4건","시범 적용 (계약금액 합계 19.6억 원)"]]},
-    {id:"plan",qa:[["116건은 본인이 수주한 건수인가요?","아닙니다. 회사의 2024년 공공입찰 924건 결과를 집계한 수치이며, 개인 수주 실적이 아닙니다."],["목표는 어디까지 구체화했나요?","4개 본부별로 수주·매출·수금·인원·생산성 목표를 나누고, 인력 운용과 면허 인력 관리를 다룬 원가 절감 계획을 함께 담았습니다."]],tier:1,hl:"4개 본부의 사업목표와 공공입찰 리스크를 한 문서로 정리했습니다",mine:"보고서·발표자료 양식 설계, 본부별 목표와 원가 절감 계획 작성",out:"4개 본부의 수주·매출·수금·인원·생산성 목표 수립",ev2:"2024년 공공입찰 924건 중 116건 수주(12.6%) 집계, 신용등급 하락 가정 시 점수 영향 분석",fx:"12.6% = 수주 116건 ÷ 입찰 924건 × 100",pg:["8","p.8"],role:"기안·작성",ps:"사업계획 양식이 없고 회계감사 대비 자료가 필요",pa:"4개 본부 목표 수립, 2024년 공공입찰 결과 집계",cat:"경영기획",title:"FY25 사업계획 수립",org:"전략기획부",when:"2024 하반기",status:"실행",
+    {id:"plan",qa:[["116건은 본인이 수주한 건수인가요?","아닙니다. 회사의 2024년 공공입찰 924건 결과를 집계한 수치이며, 개인 수주 실적이 아닙니다."],["목표는 어디까지 구체화했나요?","4개 본부별로 수주·매출·수금·인원·생산성 목표를 나누고, 인력 운용과 면허 인력 관리를 다룬 원가 절감 계획을 함께 담았습니다."]],tier:1,hl:"4개 본부의 사업목표와 공공입찰 리스크를 한 문서로 정리했습니다",fx:"12.6% = 수주 116건 ÷ 입찰 924건 × 100",pg:["8","p.8"],role:"기안·작성",ps:"사업계획 양식이 없고 회계감사 대비 자료가 필요",pa:"4개 본부 목표 수립, 2024년 공공입찰 결과 집계",cat:"경영기획",title:"FY25 사업계획 수립",org:"전략기획부",when:"2024 하반기",status:"실행",
      d:["상황: 사업계획 보고서·발표자료 양식 없음, 신용등급 상승 위한 회계감사 대비 자료 필요", "보고서·발표자료 양식 새로 설계", "4개 본부별 수주·매출·수금·인원·생산성 목표, 원가 절감 계획 수립", "2024년 공공입찰 결과 집계(입찰 924건, 수주 116건·수주율 12.6%), 신용등급 하락(BB+→B-)을 가정한 입찰 점수 영향과 만회 방안 제시"],
      r:"본부별 목표와 입찰 리스크를 한 문서로 정리",
      facts:[["4개 본부","FY25 목표 수립"],["924건","2024년 공공입찰"],["116건","수주 (12.6%)"]]},
@@ -786,11 +765,6 @@ var SH={"perf": ["기준 제각각", "보고 양식 정착"], "budget": ["원가
     document.getElementById("cards").innerHTML=list.map(function(p,i){var g="";if(cur==="전체"&&p.tier!==last){last=p.tier;g='<div class="grp">'+G[last]+'</div>'}return g+card(p,i,list)}).join("");
     if(list.some(function(p){return p.sim}))initSim();
   }
-  function renderHome(){
-    document.getElementById("feat").innerHTML=P.filter(function(p){return p.tier===1}).map(function(p,i){
-      return '<a class="fc" href="#c-'+p.id+'"><span class="no">0'+(i+1)+'</span><div><h4>'+esc(p.hl)+'</h4><dl><dt>당시 문제</dt><dd>'+esc(p.ps)+'</dd><dt>맡은 일</dt><dd>'+esc(p.mine)+'</dd><dt>결과</dt><dd class="rs">'+esc(p.out)+'</dd><dt>근거</dt><dd>'+esc(p.ev2)+'</dd></dl><span class="go">자세히 보기 →</span></div></a>'}).join("");
-    document.getElementById("more7").innerHTML=[[2,"심화 사례"],[3,"기타 사례"]].map(function(g){return '<div><h4>'+g[1]+'</h4>'+P.filter(function(p){return p.tier===g[0]}).map(function(p){return '<a href="#c-'+p.id+'"><b>'+esc(p.title)+'</b><span>'+esc(p.r)+'</span></a>'}).join("")+'</div>'}).join("");
-  }
   document.getElementById("chips").addEventListener("click",function(e){var b=e.target.closest(".chip");if(!b)return;cur=b.dataset.c;renderChips();renderCards();glossAll()});
 
   var S={price:15,base:280,std:30,bonus:8,people:2,n:30};
@@ -856,7 +830,7 @@ var SH={"perf": ["기준 제각각", "보고 양식 정착"], "budget": ["원가
   window.addEventListener("scroll",function(){if(tipFor)hideTip()},{passive:true});
   document.addEventListener("scroll",function(e){var c=e.target;if(c.classList&&c.classList.contains("cards")&&c.scrollTop)c.scrollTop=0},true);
   function glossAll(){document.querySelectorAll(".page,.li .body").forEach(gloss)}
-  renderHome();renderChips();renderCards();glossAll();show();
+  renderChips();renderCards();glossAll();show();
   (function(){var b=document.querySelector(".sb");
     function a(){var h=(location.hash||"#home").slice(1);if(h.indexOf("c-")===0)h="projects";if(h==="ai")h="skills";if(PAGES.indexOf(h)<0)h="home";b.querySelectorAll("[data-t]").forEach(function(e){e.classList.toggle("on",e.dataset.t===h);if(e.dataset.t===h)e.setAttribute("aria-current","page");else e.removeAttribute("aria-current")})}
     window.addEventListener("hashchange",a);a();})();
