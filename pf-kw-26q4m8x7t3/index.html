@@ -227,7 +227,7 @@ a.ext{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}a.e
   .sb,.dl,.crumb .back,.chips,.toast,.go,.acts-row,.mail svg,.simbox{display:none!important}
   .crumb{margin-top:6mm}
   *{box-shadow:none!important;animation:none!important;transition:none!important}
-  .hero,.fc,.job,.li summary{break-inside:avoid}.li summary{break-after:avoid}
+  .hero,.fc,.can,.qa,.job,.li summary{break-inside:avoid}.li summary{break-after:avoid}
   .li .body{break-inside:auto}
   .li .res,.li .viz,.li .prob,.li .acts{break-inside:avoid}
   .page{break-before:page}#p-home{break-before:auto}
@@ -409,6 +409,13 @@ body{padding-top:52px}.sb{background:#faf7f1;border-bottom:1px solid var(--line)
 .evf{border:0;border-top:1px solid var(--line);border-radius:0;padding:14px 0 0}
 .cb{gap:18px}
 @media(min-width:901px){.res .rf.n3{grid-template-columns:1fr!important}.res .rf.n3 b{font-size:21px}}
+.lsn{grid-template-columns:minmax(0,1fr)}
+.qa{border-top:2px solid var(--ink);padding-top:12px;margin-top:8px}.qa h5{margin:0 0 8px;font-size:13px;color:var(--accent)}
+.qa dl{display:block;font-size:14.5px;line-height:1.65}.qa dt{font-size:14.5px;color:var(--ink);padding:0}.qa dd{margin:2px 0 14px}.qa dd:last-child{margin-bottom:4px}
+.can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.can a{display:grid;gap:4px;align-content:start;color:var(--ink);text-decoration:none;border-top:2px solid var(--ink);padding-top:12px}
+.can b{font-size:16px}.can p{font-size:14px;line-height:1.6}.can span{font-size:13px;font-weight:600;color:var(--accent)}.can a:hover b{color:var(--accent)}
+@media(max-width:700px){.can{grid-template-columns:1fr;gap:18px}}
 /* ===== 실무 역량 ===== */
 #skt td:first-child{font-weight:700;white-space:nowrap}
 .made summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--accent)}.made .flow{margin-top:14px}
@@ -462,7 +469,7 @@ img{max-width:100%}body{margin:0}
     <h2>실적과 원가를 관리하는 기준을 만들고, <br>현업에 정착시켰습니다.</h2>
     <p class="yr">기획·경영지원 4년 4개월 <span>· 총 경력 7년 6개월</span></p>
     <p class="ld">엔지니어링 기업에서 전사 실적관리 기준을 통합하고, 실행예산 제도를 설계했습니다. 시범 적용을 거쳐 계약금액 2억 원 이상 전 용역으로 확대됐습니다.</p>
-    <div class="acts-row"><a class="btn primary" href="#projects">성과 사례 보기</a><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
+    <div class="acts-row"><a class="btn primary" href="#projects">성과 사례 보기</a><a class="btn dlb" href="summary.pdf" download="고운_대표사례_1장요약.pdf">1장 요약 PDF ↓</a><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
     <div class="kpi">
       <a href="#c-perf"><b>15개 부서</b><span>손익·생산성 비교 기준 통합</span><span class="go">실적관리 →</span></a>
       <a href="#c-budget"><b>2억 원 이상 <small>전 용역</small></b><span>실행예산 관리제도 적용 범위(계약금액 기준)</span><span class="go">실행예산 →</span></a>
@@ -472,6 +479,14 @@ img{max-width:100%}body{margin:0}
   <div class="card-sec">
     <div class="sec-h"><h3>대표 사례 3건</h3></div>
     <div id="feat"></div>
+  </div>
+  <div class="card-sec">
+    <div class="sec-h"><h3>맡기실 수 있는 일</h3><p>모두 직접 해 본 업무입니다</p></div>
+    <div class="can">
+      <a href="#c-perf"><b>실적 기준 정비</b><p>부서마다 다른 집계 기준을 합의해 하나로 맞추고, 정기 보고 양식으로 만드는 일</p><span>근거: 전사 실적관리 →</span></a>
+      <a href="#c-budget"><b>원가 예산 제도 설계</b><p>편성기준과 승인·정산 절차를 만들고, 시범 적용 후 확대하는 일</p><span>근거: 실행예산 →</span></a>
+      <a href="#c-plan"><b>사업계획 수립</b><p>본부별 목표와 원가 절감 계획, 입찰 리스크를 한 문서로 정리하는 일</p><span>근거: FY25 사업계획 →</span></a>
+    </div>
   </div>
   <div class="card-sec">
     <div class="sec-h"><h3>다른 사례 7건</h3></div>
@@ -601,13 +616,13 @@ img{max-width:100%}body{margin:0}
       <thead><tr><th>취득</th><th>자격</th><th>발급</th><th>상태</th></tr></thead>
       <tbody>
         <tr><td class="num">2018.04</td><td>컴퓨터활용능력 1급</td><td>대한상공회의소</td><td><span class="pill">유효</span></td></tr>
-        <tr><td class="num">2023.01</td><td>ISO 45001 심사원</td><td>PCAA</td><td><span class="pill gray">취득</span></td></tr>
+        <tr><td class="num">2023.01</td><td>ISO 45001 심사원</td><td>PCAA</td><td><span class="pill gray">취득(만료)</span></td></tr>
       </tbody>
     </table></div>
   </div>
 </section>
 
-<div class="endA"><span class="lb">연락처<b>kohwuna@gmail.com</b><button class="btn cp" type="button" data-copymail title="메일 주소 복사">복사 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></span><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
+<div class="endA"><span class="lb">연락처<b>kohwuna@gmail.com</b><button class="btn cp" type="button" data-copymail title="메일 주소 복사">복사 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button></span><a class="btn dlb" href="summary.pdf" download="고운_대표사례_1장요약.pdf">1장 요약 PDF ↓</a><a class="btn dlb" href="resume.pdf" download="고운_이력서.pdf">이력서 PDF ↓</a><a class="btn dlb" href="portfolio.pdf" download="고운_포트폴리오.pdf">포트폴리오 PDF ↓</a></div>
 </div></main>
 
 
@@ -615,20 +630,20 @@ img{max-width:100%}body{margin:0}
 (function(){
   var CATS=["전체","경영기획","원가·재무","사업성·보상","협상·조율","용역 수행"];
   var P=[
-    {id:"perf",tier:1,hl:"15개 부서의 손익과 생산성을 같은 기준으로 비교할 수 있게 했습니다",mine:"부서장과 구분 기준 합의, 계약서 대조, 보고 양식 설계",out:"주간·월간·연간 경영진 보고 양식으로 정착",ev2:"계약서로 확인한 실제 수주잔액은 기존 추정치의 약 30%",
+    {id:"perf",qa:[["약 30%는 수주잔액이 그만큼 줄었다는 뜻인가요?","아닙니다. 부서 입력값을 합산한 기존 추정치를 계약서와 대조해 보니, 실제 남은 잔액이 추정치의 약 30%였다는 뜻입니다. 추정치에 이미 매출로 잡힌 금액과 종료된 계약이 섞여 있었습니다."],["만든 기준은 계속 쓰였나요?","주간·월간·연간 경영진 보고 양식으로 정착했고, 6개월 기성·수금 계획 총괄표는 5차까지 갱신했습니다."]],tier:1,hl:"15개 부서의 손익과 생산성을 같은 기준으로 비교할 수 있게 했습니다",mine:"부서장과 구분 기준 합의, 계약서 대조, 보고 양식 설계",out:"주간·월간·연간 경영진 보고 양식으로 정착",ev2:"계약서로 확인한 실제 수주잔액은 기존 추정치의 약 30%",
      own:[["기준 정립","부서장과 합의해 본인이 정리, 영업지원 담당자에게 공유"],["자료 제출","각 부서"],["대조·분석","본인"],["보고","본인이 경영진에 보고"]],
-     coop:[["필요했던 이유","부서를 같은 기준으로 비교하려면 손익 자료가 필요했지만, 일부 부서는 공개에 소극적이었습니다."],["설득한 방법","직접 찾아가 목적이 문책이 아니라 회사의 재무 현황을 정확히 파악하는 데 있다고 설명했습니다."],["확보한 협조","손익 자료를 제출받아 부서별 손익과 1인당 생산성을 비교했습니다."]],fx:"약 30% = 계약서와 대조해 확인한 실제 남은 잔액 ÷ 부서 입력값을 합산한 기존 추정치. 잔액이 줄어든 비율이 아니라 추정치와 실제의 차이입니다",pg:["4","p.4–5"],ev:["ev-perf.jpg","월간 경영실적 현황 양식","금액 가림"],role:"기준 정립·데이터 검증 담당",ps:"부서마다 실적 집계 기준이 달라 보고 실적과 실제 잔액이 맞지 않음",pa:"기준 정립 → 계약서 전수 대조 → 15개 부서를 같은 기준으로 비교",cat:"경영기획",title:"전사 실적관리 체계 구축",org:"전략기획부",when:"2023.09–2025.06",status:"실행",wide:true,
+     coop:[["필요했던 이유","부서를 같은 기준으로 비교하려면 손익 자료가 필요했지만, 일부 부서는 공개에 소극적이었습니다."],["설득한 방법","직접 찾아가 목적이 문책이 아니라 회사의 재무 현황을 정확히 파악하는 데 있다고 설명했습니다."],["확보한 협조","손익 자료를 제출받아 부서별 손익과 1인당 생산성을 비교했습니다."]],fx:"약 30% = 계약서와 대조해 확인한 실제 남은 잔액 ÷ 부서 입력값을 합산한 기존 추정치. 잔액이 줄어든 비율이 아니라 추정치와 실제의 차이입니다",pg:["4","p.4–5"],ev:["ev-perf-2.jpg","월간 경영실적 현황 양식","회사명·금액 가림"],role:"기준 정립·데이터 검증 담당",ps:"부서마다 실적 집계 기준이 달라 보고 실적과 실제 잔액이 맞지 않음",pa:"기준 정립 → 계약서 전수 대조 → 15개 부서를 같은 기준으로 비교",cat:"경영기획",title:"전사 실적관리 체계 구축",org:"전략기획부",when:"2023.09–2025.06",status:"실행",wide:true,
      d:["상황: 수주·매출·수금 집계 기준이 부서마다 달라 부서별 손익 비교 자료 없음", "부서장과 수주·매출·수금 구분 기준 합의 후 영업지원 담당자에게 공유", "취합 자료를 계약서와 한 건씩 전수 대조", "「6개월 기성·수금 계획 총괄표」 작성, 차수별 갱신", "「생산성 및 원가분석 요약」으로 부서별 손익·1인당 생산성 비교"],
      r:"실제 수주잔액이 기존 추정치의 약 30%임을 확인해 경영진 보고, 주간·월간·연간 보고 양식으로 정착",
      facts:[["15개 부서","손익·생산성 비교"],["약 30%","추정치 대비 실제 잔액"],["5차","총괄표 갱신"],["3종","주간·월간·연간 보고"]]},
-    {id:"budget",tier:1,hl:"용역 4건에 시범 적용한 실행예산 제도, 계약금액 2억 원 이상 전 용역으로 확대",mine:"제도 기안, 편성기준·양식 제작, 부서안 검토, 대표이사 보고",out:"2025년 계약금액 2억 원 이상 전 용역으로 확대 시행",ev2:"시범 4건 중 3건에서 승인 예산 비율이 부서안보다 2~6%p 낮아짐",
-     own:[["제도 기안·양식","본인"],["예산 작성","사업부서"],["검토·보고","본인(전략기획부)"],["승인","대표이사"]],fx:"2~6%p = 부서안 예산 비율 − 승인 예산 비율 (예산 비율 = 실행예산 ÷ 계약금액, 4건 중 3건 하향). 승인 단계의 예산 조정이며 실제 원가 절감액이 아닙니다",pg:["6","p.6–7"],stakeT:"판단 기준",stake:"투입 인력 일수, 출장비 사내규정 준수, 외주비와 품의 금액의 일치 여부를 확인함. 3건은 낮춰 승인됐고 1건은 부서안 그대로 승인됨",lesson:["준공정산 결과는 대상 용역 기간(약 1~1.5년) 때문에 재직 중 확인하지 못함","작게 검증하고 근거를 쌓아 넓혀야 정착한다","사후 분석보다 사전 기준이 먼저다"],ev:["ev-budget.jpg","실행예산(준공정산) 보고서 총괄표 양식","금액 가림"],role:"기안·양식 제작·검토·보고",ps:"용역별 원가를 확인할 체계가 없음",pa:"5단계 절차·편성기준을 만들고 시범 용역 4건에 먼저 적용",cat:"원가·재무",title:"용역별 실행예산·준공정산 관리체계",org:"전략기획부",when:"2024.07–2025.04",status:"실행",wide:true,
+    {id:"budget",qa:[["실제로 원가가 줄었나요?","준공정산 결과는 대상 용역 기간이 약 1~1.5년이어서 재직 중 확인하지 못했습니다. 확인된 것은 시범 4건 중 3건의 승인 예산 비율 하향과 전 용역 확대 시행입니다."],["예산 검토 때문에 사업이 늦어지지는 않았나요?","그런 부담이 생기지 않도록 제출 후 2주 안에 검토를 마치고 대표이사에게 보고하는 원칙을 지켰습니다."]],tier:1,hl:"용역 4건에 시범 적용한 실행예산 제도, 계약금액 2억 원 이상 전 용역으로 확대",mine:"제도 기안, 편성기준·양식 제작, 부서안 검토, 대표이사 보고",out:"2025년 계약금액 2억 원 이상 전 용역으로 확대 시행",ev2:"시범 4건 중 3건에서 승인 예산 비율이 부서안보다 2~6%p 낮아짐",
+     own:[["제도 기안·양식","본인"],["예산 작성","사업부서"],["검토·보고","본인(전략기획부)"],["승인","대표이사"]],fx:"2~6%p = 부서안 예산 비율 − 승인 예산 비율 (예산 비율 = 실행예산 ÷ 계약금액, 4건 중 3건 하향). 승인 단계의 예산 조정이며 실제 원가 절감액이 아닙니다",pg:["6","p.6–7"],stakeT:"판단 기준",stake:"투입 인력 일수, 출장비 사내규정 준수, 외주비와 품의 금액의 일치 여부를 확인함. 3건은 낮춰 승인됐고 1건은 부서안 그대로 승인됨",lesson:["작게 검증하고 근거를 쌓아 넓혀야 정착한다","사후 분석보다 사전 기준이 먼저다"],ev:["ev-budget.jpg","실행예산(준공정산) 보고서 총괄표 양식","금액 가림"],role:"기안·양식 제작·검토·보고",ps:"용역별 원가를 확인할 체계가 없음",pa:"5단계 절차·편성기준을 만들고 시범 용역 4건에 먼저 적용",cat:"원가·재무",title:"용역별 실행예산·준공정산 관리체계",org:"전략기획부",when:"2024.07–2025.04",status:"실행",wide:true,
      d:["상황: 실행예산·정산 체계가 없어 용역별 원가 확인 불가", "5단계 관리 절차(편성·승인·수행·정산보고·정산승인) 수립", "편성기준 마련: 노무비 등급별 단가, 출장비, 본사관리비", "시범 용역 4건에 먼저 적용", "제출 후 2주 안에 검토해 대표이사 보고"],
      r:"2025년 계약금액 2억 원 이상 전 용역으로 확대 시행",
      steps:["편성","승인","수행","정산보고","정산승인"],
      ratio:[["용역 A",62,58],["용역 B",85,79],["용역 C",65,65],["용역 D",89,87]],
      facts:[["2억 원 이상","전 용역으로 확대"],["2~6%p","승인 예산 비율 하향 (4건 중 3건)"],["4건","시범 적용 (계약금액 합계 19.6억 원)"]]},
-    {id:"plan",tier:1,hl:"4개 본부의 사업목표와 공공입찰 리스크를 한 문서로 정리했습니다",mine:"보고서·발표자료 양식 설계, 본부별 목표와 원가 절감 계획 작성",out:"4개 본부의 수주·매출·수금·인원·생산성 목표 수립",ev2:"2024년 공공입찰 924건 중 116건 수주(12.6%) 집계, 신용등급 하락 가정 시 점수 영향 분석",fx:"12.6% = 수주 116건 ÷ 입찰 924건 × 100",pg:["8","p.8"],role:"기안·작성",ps:"사업계획 양식이 없고 회계감사 대비 자료가 필요",pa:"4개 본부 목표 수립, 2024년 공공입찰 결과 집계",cat:"경영기획",title:"FY25 사업계획 수립",org:"전략기획부",when:"2024 하반기",status:"실행",
+    {id:"plan",qa:[["116건은 본인이 수주한 건수인가요?","아닙니다. 회사의 2024년 공공입찰 924건 결과를 집계한 수치이며, 개인 수주 실적이 아닙니다."],["목표는 어디까지 구체화했나요?","4개 본부별로 수주·매출·수금·인원·생산성 목표를 나누고, 인력 운용과 면허 인력 관리를 다룬 원가 절감 계획을 함께 담았습니다."]],tier:1,hl:"4개 본부의 사업목표와 공공입찰 리스크를 한 문서로 정리했습니다",mine:"보고서·발표자료 양식 설계, 본부별 목표와 원가 절감 계획 작성",out:"4개 본부의 수주·매출·수금·인원·생산성 목표 수립",ev2:"2024년 공공입찰 924건 중 116건 수주(12.6%) 집계, 신용등급 하락 가정 시 점수 영향 분석",fx:"12.6% = 수주 116건 ÷ 입찰 924건 × 100",pg:["8","p.8"],role:"기안·작성",ps:"사업계획 양식이 없고 회계감사 대비 자료가 필요",pa:"4개 본부 목표 수립, 2024년 공공입찰 결과 집계",cat:"경영기획",title:"FY25 사업계획 수립",org:"전략기획부",when:"2024 하반기",status:"실행",
      d:["상황: 사업계획 보고서·발표자료 양식 없음, 신용등급 상승 위한 회계감사 대비 자료 필요", "보고서·발표자료 양식 새로 설계", "4개 본부별 수주·매출·수금·인원·생산성 목표, 원가 절감 계획 수립", "2024년 공공입찰 결과 집계(입찰 924건, 수주 116건·수주율 12.6%), 신용등급 하락(BB+→B-)을 가정한 입찰 점수 영향과 만회 방안 제시"],
      r:"본부별 목표와 입찰 리스크를 한 문서로 정리",
      facts:[["4개 본부","FY25 목표 수립"],["924건","2024년 공공입찰"],["116건","수주 (12.6%)"]]},
@@ -752,8 +767,9 @@ img{max-width:100%}body{margin:0}
       p.ratio.forEach(function(r){var d=r[2]-r[1];h+='<div class="row"><span>'+esc(r[0])+'</span><div class="bar2"><div><span class="a" style="width:'+r[1]+'%"></span><em>부서안 '+r[1]+'%</em></div><div><span class="b" style="width:'+r[2]+'%"></span><em>승인 '+r[2]+'%</em></div></div><span class="chg'+(d<0?" dn":"")+'">'+(d<0?"▼"+(-d)+"%p":"변동 없음")+'</span></div>'});h+='</div>';}
     if(p.own)h+='<div class="own"><h5>역할 구분</h5><dl>'+p.own.map(function(o){return '<dt>'+esc(o[0])+'</dt><dd>'+esc(o[1])+'</dd>'}).join('')+'</dl></div>';
     if(p.coop)h+='<div class="coop"><h5>부서 협조를 얻은 과정</h5><ol>'+p.coop.map(function(o){return '<li><b>'+esc(o[0])+'</b>'+esc(o[1])+'</li>'}).join('')+'</ol></div>';
+    if(p.qa)h+='<div class="qa"><h5>면접관이 물을 만한 질문</h5><dl>'+p.qa.map(function(q){return '<dt>'+esc(q[0])+'</dt><dd>'+esc(q[1])+'</dd>'}).join('')+'</dl></div>';
     if(p.ev)h+='<figure class="evf"><img src="'+p.ev[0]+'" alt="'+esc(p.ev[1])+'" loading="lazy" tabindex="0" role="button"><figcaption><b>실제 작성 문서</b>'+esc(p.ev[1])+'<span>'+esc(p.ev[2])+'</span></figcaption></figure>';
-    if(p.lesson)h+='<div class="lsn"><div><h5>한계</h5><p>'+esc(p.lesson[0])+'</p></div><div><h5>배운 점</h5><ul>'+p.lesson.slice(1).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>';
+    if(p.lesson)h+='<div class="lsn"><div><h5>배운 점</h5><ul>'+p.lesson.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>';
     if(p.sim)h+='<div class="simbox">'+simHTML()+'</div>';
     if(p.pg)h+='<a class="pdfp" href="portfolio.pdf#page='+p.pg[0]+'" target="_blank" rel="noopener">포트폴리오 PDF '+esc(p.pg[1])+'에서 자세히 보기 ↗</a>';
     return h;}
